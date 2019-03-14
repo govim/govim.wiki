@@ -1,4 +1,4 @@
-So what can `govim` do?
+So what can the [`govim`](https://godoc.org/github.com/myitcv/govim/cmd/govim) plugin do?
 
 At the moment, not very much!
 
