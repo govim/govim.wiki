@@ -19,7 +19,7 @@ vim normal h
 vim redraw
 ```
 
-All arguments to `vim` should be Go double-quote escaped (https://godoc.org/strconv#Quote) string literals, after
+All arguments to `vim` should be Go [double-quote escaped](https://godoc.org/strconv#Quote) string literals, after
 `testscript` word handling, variable expansion etc.
 
-See the scripts in [`testdata`](/testdata) for more ideas/examples.
+See the scripts in [`testdata`](https://github.com/myitcv/govim/tree/master/cmd/govim/testdata) for more ideas/examples.
