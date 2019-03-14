@@ -4,4 +4,6 @@
   * range-based functions
   * commands
   * auto-cmds
+* Better approach to logging
+* Document how to debug with Vim channel logs, etc
 * More tests
