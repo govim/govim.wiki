@@ -5,6 +5,7 @@
   * ~range-based functions~
   * commands
   * auto-cmds
+* Fix the fact that tests hang if there is an error during `init`
 * Better approach to logging
 * Document how to debug with Vim channel logs, etc
 * More tests
