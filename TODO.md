@@ -4,8 +4,9 @@
 * Implement support for defining:
   * ~range-based functions~
   * ~commands~
-  * auto-cmds
-* Fix the fact that tests hang if there is an error during `init`
+  * ~auto-cmds~
+* ~Fix the fact that tests hang if there is an error during `init`~
+* Properly handle exceptions in `govim` during tests
 * Better approach to logging
 * Document how to debug with Vim channel logs, etc
 * More tests
