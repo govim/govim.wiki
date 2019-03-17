@@ -10,3 +10,4 @@
 * Document how to debug with Vim channel logs, etc
 * More tests
   * All the various command attributes
+  * Support quitting Vim from a `testscript` test in case this is useful
