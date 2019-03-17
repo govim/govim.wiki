@@ -3,9 +3,10 @@
 * ~Extract the test driver that uses `github.com/myitcv/govim` to `github.com/myitcv/govim/testdriver`~
 * Implement support for defining:
   * ~range-based functions~
-  * commands
+  * ~commands~
   * auto-cmds
 * Fix the fact that tests hang if there is an error during `init`
 * Better approach to logging
 * Document how to debug with Vim channel logs, etc
 * More tests
+  * All the various command attributes
