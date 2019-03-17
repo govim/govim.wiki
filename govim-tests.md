@@ -1,4 +1,4 @@
-Tests are written using [`testscript`](https://godoc.org/github.com/rogpeppe/go-internal/testscript) scripts. For each
+Tests for `github.com/myitcv/govim` and `github.com/myitcv/govim/cmd/govim` are written using [`testscript`](https://godoc.org/github.com/rogpeppe/go-internal/testscript) scripts. For each
 script, an instance of Vim is started with the `govim` plugin. The Vim instance can be controlled using the `vim`
 command. The `vim` command is based loosely on Vim's [channel commands](https://vimhelp.org/channel.txt.html#channel-commands):
 
