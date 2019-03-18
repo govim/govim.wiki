@@ -2,14 +2,8 @@ So what can the [`govim`](https://godoc.org/github.com/myitcv/govim/cmd/govim) p
 
 At the moment, not very much!
 
-For now we have exposed a simple function, `Hello()`:
+* Basic AST-based syntax highlighting
+* A friendly function `Hello()`
+* A friendly command `:Hello`
 
-```
-:echo Hello()
-```
-
-results in:
-
-```
-World
-```
+Editing a `.go` file should trigger the syntax highlighting (disable other plugins like `vim-go` to see the results).
