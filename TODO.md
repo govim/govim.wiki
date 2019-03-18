@@ -6,6 +6,7 @@
   * ~commands~
   * ~auto-cmds~
 * ~Fix the fact that tests hang if there is an error during `init`~
+* Allow user to specify `!` when specifying a command/autocmd, i.e. to override the previous command/event hander. At the moment we assume all commands override, but that autocmds do not.
 * Properly handle exceptions in `govim` during tests
 * Better approach to logging
 * Document how to debug with Vim channel logs, etc
