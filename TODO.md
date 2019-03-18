@@ -6,6 +6,7 @@
 * More tests
   * All the various command and autocmd attributes
   * Support quitting Vim from a `testscript` test in case this is useful
+* Work out what the best/right thing to do with respect to turning off `syntax` is. i.e. we need it for the purposes of defining syntax highlighting groups etc, but then _don't_ want to use the `go.vim`. Maybe we need to use `syntax clear` when reading a `*.go` buffer?
 
 ### `github.com/myitcv/govim`
 
