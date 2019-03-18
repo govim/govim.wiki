@@ -1,5 +1,6 @@
 ### `github.com/myitcv/govim/cmd/govim` 
 
+* Automatically preface all functions and commands with `GOVIM` name
 * Work out how to handle the fact that the plugin is loaded "async", so we miss a load of events on startup (i.e. `BufReadPost` of the file we are editing; this event never makes it to `govim`)
 * Document how to debug with Vim channel logs, etc
 * More tests
