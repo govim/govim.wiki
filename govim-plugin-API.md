@@ -7,3 +7,4 @@ At the moment, not very much!
 * A friendly command `:Hello`
 
 Editing a `.go` file should trigger the syntax highlighting (disable other plugins like `vim-go` to see the results).
+
