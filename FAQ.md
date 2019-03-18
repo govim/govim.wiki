@@ -1,5 +1,6 @@
 ### Why have you created `govim`? 
 
+See [this answer](#what-iswas-wrong-with-vim-go).
 
 ### What is/was wrong with [`vim-go`](https://github.com/fatih/vim-go)?
 
