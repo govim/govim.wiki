@@ -1,7 +1,8 @@
 So what can the [`govim`](https://godoc.org/github.com/myitcv/govim/cmd/govim) plugin do?
 
-* Initial [`gopls`](https://github.com/golang/go/wiki/gopls) integration:
+* [`gopls`](https://github.com/golang/go/wiki/gopls) integration:
   * hover support ([demo](https://youtu.be/ttlGg9GBoDw))
+  * ...
 * A friendly function `GOVIMHello()`
 * A friendly command `:GOVIMHello`
 
