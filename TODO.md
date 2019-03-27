@@ -2,7 +2,7 @@ In addition to any listed [issues](https://github.com/myitcv/govim/issues), here
 
 ### `github.com/myitcv/govim/cmd/govim` 
 
-* Integrate [`gopls`](https://github.com/golang/go/wiki/gopls)
+* Full [`gopls`](https://github.com/golang/go/wiki/gopls) integration
 * Document how to debug with Vim channel logs, etc
 * More tests
   * All the various command and autocmd attributes
