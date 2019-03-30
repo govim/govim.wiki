@@ -7,6 +7,7 @@ In addition to any listed [issues](https://github.com/myitcv/govim/issues), here
   * Properly handle buffers being closed in Vim with an according `DidClose` notification
 * Document how to debug with Vim channel logs, etc
 * More tests
+  * Add ability to write tests that call `feedkeys()`
   * All the various command and autocmd attributes
   * Support quitting Vim from a `testscript` test in case this is useful
 
