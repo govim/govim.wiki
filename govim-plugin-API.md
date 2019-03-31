@@ -4,31 +4,31 @@ So what can the [`govim`](https://godoc.org/github.com/myitcv/govim/cmd/govim) p
 
 Provide the user with more context  on the item under the mouse. Simply hover over an identifier to see a popup with type/signature details.
 
-[🎬Demo](https://youtu.be/ttlGg9GBoDw)
+[🎬 Demo](https://youtu.be/I_USZHU3Isg)
 
 #### ❇️ Format-on-save
 
 Automatically format `.go` files as they are saved. Configure which tool to use via a global variable. See [ the `config` package](https://godoc.org/github.com/myitcv/govim/cmd/govim/config) for more details.
 
-_🎬Demo to follow_
+[🎬 Demo](https://youtu.be/AjSPcjRNXFI)
 
 #### ❇️ Code completion
 
 Provide completion suggestions at the cursor.
 
-_🎬Demo to follow_
+[🎬 Demo](https://youtu.be/9Q-GIEZ52Sg)
 
 #### ❇️ Formatting a range
 
 To follow in [#42](https://github.com/myitcv/govim/pull/42)
 
-_🎬Demo to follow_
+_🎬 Demo to follow_
 
 #### ❇️ AST-based syntax highlighting
 
 Use [`go/ast`](https://godoc.org/go/ast) to syntax highlight a file instead of Vim's regex-based syntax definitions. More accurate and potentially faster for very files.
 
-_🎬Demo to follow_
+_🎬 Demo to follow_
 
 ## Configuration
 
