@@ -26,7 +26,7 @@ _<sup><sub>🎬</sub></sup> Demo to follow_
 
 #### ❇️ AST-based syntax highlighting
 
-Use [`go/ast`](https://godoc.org/go/ast) to syntax highlight a file instead of Vim's regex-based syntax definitions. More accurate and potentially faster for very files.
+To follow in [#24](https://github.com/myitcv/govim/pull/24). Use [`go/ast`](https://godoc.org/go/ast) to syntax highlight a file instead of Vim's regex-based syntax definitions. More accurate and potentially faster for very files.
 
 _<sup><sub>🎬</sub></sup> Demo to follow_
 
