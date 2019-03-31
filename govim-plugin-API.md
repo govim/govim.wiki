@@ -18,6 +18,14 @@ Provide completion suggestions at the cursor.
 
 [<sup><sub>🎬</sub></sup> Demo](https://youtu.be/9Q-GIEZ52Sg)
 
+## Configuration
+
+`govim` supports user-set configuration, via a `.vimrc` or similar. The variables that can be set are described in the [`config` package](https://godoc.org/github.com/myitcv/govim/cmd/govim/config).
+
+## Work-in-progress
+
+The following features are work-in-progress.
+
 #### ❇️ Formatting a range
 
 To follow in [#42](https://github.com/myitcv/govim/pull/42)
@@ -30,6 +38,3 @@ To follow in [#24](https://github.com/myitcv/govim/pull/24). Use [`go/ast`](http
 
 _<sup><sub>🎬</sub></sup> Demo to follow_
 
-## Configuration
-
-`govim` supports user-set configuration, via a `.vimrc` or similar. The variables that can be set are described in the [`config` package](https://godoc.org/github.com/myitcv/govim/cmd/govim/config).
