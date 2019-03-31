@@ -1,18 +1,35 @@
 So what can the [`govim`](https://godoc.org/github.com/myitcv/govim/cmd/govim) plugin do?
 
-* [`gopls`](https://github.com/golang/go/wiki/gopls) integration:
-  * hover support ([demo](https://youtu.be/ttlGg9GBoDw))
-  * format on save via either `gofmt` or `goimports`
-  * code completion
-  * ...
-* A friendly function `GOVIMHello()`
-* A friendly command `:GOVIMHello`
+#### ❇️ Hover information 
 
-### Configuration
+Provide the user with more context  on the item under the mouse. Simply hover over an identifier to see a popup with type/signature details.
 
-`govim` supports user-set configuration. The variables that can be set are described in the [`github.com/myitcv/govim/cmd/govim/config` package](https://godoc.org/github.com/myitcv/govim/cmd/govim/config).
+[🎬Demo](https://youtu.be/ttlGg9GBoDw)
 
-### WIP
+#### ❇️ Format-on-save
 
-Basic AST-based syntax highlighting will land in [#24](https://github.com/myitcv/govim/pull/24). Editing a `.go` file should trigger the syntax highlighting (disable other plugins like `vim-go` to see the results).
+Automatically format `.go` files as they are saved. Configure which tool to use via a global variable. See [ the `config` package](https://godoc.org/github.com/myitcv/govim/cmd/govim/config) for more details.
 
+_🎬Demo to follow_
+
+#### ❇️ Code completion
+
+Provide completion suggestions at the cursor.
+
+_🎬Demo to follow_
+
+#### ❇️ Formatting a range
+
+To follow in [#42](https://github.com/myitcv/govim/pull/42)
+
+_🎬Demo to follow_
+
+#### ❇️ AST-based syntax highlighting
+
+Use [`go/ast`](https://godoc.org/go/ast) to syntax highlight a file instead of Vim's regex-based syntax definitions. More accurate and potentially faster for very files.
+
+_🎬Demo to follow_
+
+## Configuration
+
+`govim` supports user-set configuration, via a `.vimrc` or similar. The variables that can be set are described in the [`config` package](https://godoc.org/github.com/myitcv/govim/cmd/govim/config).
