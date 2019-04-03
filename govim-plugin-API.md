@@ -26,13 +26,13 @@ Provide completion suggestions at the cursor.
 
 The following features are work-in-progress.
 
-#### ❇️ Formatting a range
+#### ✴️ Formatting a range
 
 To follow in [#42](https://github.com/myitcv/govim/pull/42)
 
 _<sup><sub>🎬</sub></sup> Demo to follow_
 
-#### ❇️ AST-based syntax highlighting
+#### ✴️ AST-based syntax highlighting
 
 To follow in [#24](https://github.com/myitcv/govim/pull/24). Use [`go/ast`](https://godoc.org/go/ast) to syntax highlight a file instead of Vim's regex-based syntax definitions. More accurate and potentially faster for very files.
 
