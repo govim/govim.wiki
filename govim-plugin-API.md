@@ -18,6 +18,13 @@ Provide completion suggestions at the cursor.
 
 [<sup><sub>🎬</sub></sup> Demo](https://youtu.be/9Q-GIEZ52Sg)
 
+#### ❇️ Go-to definition
+
+Jump to the definition of the identifier under the cursor.
+
+[<sup><sub>🎬</sub></sup> Demo](https://youtu.be/b9-QUhDE9Ug)
+
+
 ## Configuration
 
 `govim` supports user-set configuration, via a `.vimrc` or similar. The variables that can be set are described in the [`config` package](https://godoc.org/github.com/myitcv/govim/cmd/govim/config).
