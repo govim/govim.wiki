@@ -1,4 +1,4 @@
-### What versions of Vim and Go are support?
+### What versions of Vim and Go are supported?
 
 The official versions are most effectively summarised by the Travis build matrix:
 
