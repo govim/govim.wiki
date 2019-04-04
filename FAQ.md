@@ -1,3 +1,13 @@
+### What versions of Vim and Go are support?
+
+The official versions are most effectively summarised by the Travis build matrix:
+
+https://github.com/myitcv/govim/blob/master/.travis.yml
+
+`gvim` is supported but currently [not tested as part of CI](https://github.com/myitcv/govim/issues/71).
+
+Other versions may work.
+
 ### Why have you created `govim`? What is/was wrong with [`vim-go`](https://github.com/fatih/vim-go)?
 
 Firstly, I would like to acknowledge all the work that [@fatih](https://github.com/fatih), [@bhcleek](https://github.com/bhcleek) and contributors have put into `vim-go`. It's a phenomenal effort.
