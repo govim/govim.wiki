@@ -6,7 +6,9 @@ https://github.com/myitcv/govim/blob/master/.travis.yml
 
 `gvim` is supported but currently [not tested as part of CI](https://github.com/myitcv/govim/issues/71).
 
-Other versions may work.
+Other combinations of Vim and Go may work.
+
+Neovim is not supported.
 
 ### Why have you created `govim`? What is/was wrong with [`vim-go`](https://github.com/fatih/vim-go)?
 
