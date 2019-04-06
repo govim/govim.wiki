@@ -4,7 +4,7 @@ The official versions are most effectively summarised by the Travis build matrix
 
 https://github.com/myitcv/govim/blob/master/.travis.yml
 
-`gvim` is supported but currently [not tested as part of CI](https://github.com/myitcv/govim/issues/71).
+`gvim` is supported but currently [not tested as part of CI](https://github.com/myitcv/govim/issues/71). 
 
 Other combinations of Vim and Go may work.
 
