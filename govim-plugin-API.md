@@ -8,7 +8,15 @@ Provide the user with more context  on the item under the mouse. Simply hover ov
 
 #### ❇️ Format-on-save
 
-Automatically format `.go` files as they are saved. Configure which tool to use via a global variable. See [ the `config` package](https://godoc.org/github.com/myitcv/govim/cmd/govim/config) for more details.
+Automatically format `.go` files as they are saved. Configure which tool to use via a global variable. 
+
+The plugin default is:
+
+```
+let g:govim_ format_on_save = "goimports"
+```
+
+See [ the `config` package](https://godoc.org/github.com/myitcv/govim/cmd/govim/config) for more all valid options and more details.
 
 [<sup><sub>🎬</sub></sup> Demo](https://youtu.be/AjSPcjRNXFI)
 
