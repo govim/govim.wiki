@@ -13,7 +13,7 @@ Automatically format `.go` files as they are saved. Configure which tool to use 
 The plugin default is:
 
 ```
-let g:govim_ format_on_save = "goimports"
+let g:govim_format_on_save = "goimports"
 ```
 
 See [ the `config` package](https://godoc.org/github.com/myitcv/govim/cmd/govim/config) for more all valid options and more details.
