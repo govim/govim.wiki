@@ -1,4 +1,54 @@
-The best way to debug a failure scenario is to run `github.com/myitcv/govim/cmd/govim` as a server from within the plugin directory:
+When you start `vim`/`gvim` with `govim`, a message is echoed to indicate the logfile location:
+
+```
+govim logfile: /tmp/govim_20190408_1042_13.819961893_335771637
+```
+
+If this message is not longer visible, you can quickly see past messages using `:messages`.
+
+This log file captures all messages sent to/from `gopls` and `vim`/`gvim`. Each line is prefixed with the time of the log message. Some log lines are multi-line, in which case the exact same time prefix is used for each line (to retain alignment and make for easy reading/parsing). Multi-line messages to/from either `gopls`/`vim`/`gvim` are presented in blocks, e.g. (time prefix stripped for easy of reading):
+
+```
+gopls server start =======================
+gopls.Hover() call; params:
+&protocol.TextDocumentPositionParams{
+    TextDocument: protocol.TextDocumentIdentifier{URI:"file:///home/myitcv/gostuff/src/github.com/myitcv/govim/govim.go"},
+    Position:     protocol.Position{Line:42, Character:6},
+}
+gopls server end =======================
+gopls server start =======================
+gopls.Hover() return; err: <nil>; res:
+&protocol.Hover{
+    Contents: protocol.MarkupContent{Kind:"markdown", Value:"```go\nfunc (Govim).ChannelEx(expr string) error\n```"},
+    Range:    &protocol.Range{
+        Start: protocol.Position{Line:42, Character:1},
+        End:   protocol.Position{Line:42, Character:10},
+    },
+}
+gopls server end =======================
+vim start =======================
+sendJSONMsg: [0,[27,"call","balloon_show",["func (Govim).ChannelEx(expr string) error"]]]
+vim end =======================
+vim start =======================
+recvJSONMsg: ["callback",27,["",0]]
+vim end =======================
+```
+
+This way you can then use `awk` or similar to filter messages sent to/from either/both side(s):
+
+```
+$ cat logfile | awk '/gopls server start =======================$/{flag=1;next}/gopls server end =======================$/{flag=0}flag'
+```
+
+The block identifiers are:
+
+* `vim`
+* `gopls server`
+* `gopls client`
+
+### Running `govim` as a server
+
+Another way to debug a failure scenario is to run `github.com/myitcv/govim/cmd/govim` as a server from within the plugin directory (which depends on how you installed `govim`):
 
 ```
 $ go install github.com/myitcv/govim/cmd/govim golang.org/x/tools/cmd/gopls
