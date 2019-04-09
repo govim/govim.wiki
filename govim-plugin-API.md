@@ -1,4 +1,10 @@
-So what can the [`govim`](https://godoc.org/github.com/myitcv/govim/cmd/govim) plugin do? `govim` is largely driven by [`gopls`](https://godoc.org/golang.org/x/tools/cmd/gopls), the Language Server Protocol server for Go. 
+## Status
+
+Alpha: largely working, but there are a number of [`gopls` issues to be worked through/out](https://github.com/myitcv/govim/issues?q=is%3Aopen+is%3Aissue+label%3Aonhold). 
+
+## So what can the [`govim`](https://godoc.org/github.com/myitcv/govim/cmd/govim) plugin do? 
+
+`govim` is largely driven by [`gopls`](https://godoc.org/golang.org/x/tools/cmd/gopls), the Language Server Protocol server for Go. 
 
 #### ❇️ Hover information 
 
