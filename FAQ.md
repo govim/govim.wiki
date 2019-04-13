@@ -1,6 +1,6 @@
 ### What versions of Vim and Go are supported?
 
-The official versions of Vim/GVim are most effectively summarised by the Travis build matrix:
+The supported versions of Vim/GVim are most effectively summarised by the Travis build matrix:
 
 https://github.com/myitcv/govim/blob/master/.travis.yml
 
