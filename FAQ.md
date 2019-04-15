@@ -23,3 +23,7 @@ With that said, there is absolutely nothing wrong with `vim-go`! Indeed, `vim-go
 * will allow common, intuitive, easy-to-understand building blocks to be created using Go primitives as opposed to VimScript primitives. i.e. we could provide a Go function/method that gets the current buffer contents rather than relying on knowledge that we need to evaluate the expression `join(getline(0, "$"), "\n")`
 * will, over time, allow a more usable API to establish itself
 * will allow for the use of existing developing tooling whilst working on `github.com/myitcv/govim/cmd/govim` (or any plugin that is build using `github.com/myitcv/govim` for that matter)
+
+### Is anyone actually using `govim`? 
+
+At least one person ([me](https://github.com/myitcv)!) is using it 100% of the time, as a direct replacement for `vim-go`. Yes there are rough edges, but it's easy(ish) to iron out those rough edges, and the speed benefits of `gopls` make it vastly preferable.
