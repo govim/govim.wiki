@@ -1,4 +1,4 @@
-### What versions of Vim and Go are supported?
+### What versions of Vim and Go are supported with `govim`?
 
 The supported versions of Vim/GVim are most effectively summarised by the Travis build matrix:
 
@@ -6,7 +6,7 @@ https://github.com/myitcv/govim/blob/master/.travis.yml
 
 Other combinations of Vim and Go may work.
 
-Neovim is not supported.
+Neovim is not supported; see [#121](https://github.com/myitcv/govim/issues/121) for discussion about potentially adding such support.
 
 ### Why have you created `govim`? What is/was wrong with [`vim-go`](https://github.com/fatih/vim-go)?
 
