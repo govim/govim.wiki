@@ -38,6 +38,11 @@ Jump to the definition of the identifier under the cursor.
 
 [<sup><sub>🎬</sub></sup> Demo](https://youtu.be/b9-QUhDE9Ug)
 
+#### ❇️ Quickfix diagnostics
+
+Code diagnostics (compile, vet errors and the like) in the quickfix window.
+
+[<sup><sub>🎬</sub></sup> Demo](https://youtu.be/HI67P0_Zb7s)
 
 ## Configuration
 
