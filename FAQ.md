@@ -10,6 +10,14 @@ For advice on building Vim from source, see [here](https://github.com/Valloric/Y
 
 Neovim is not supported; see [#121](https://github.com/myitcv/govim/issues/121) for discussion about potentially adding such support.
 
+### What do I need in my `.vimrc`?
+
+Assuming you have the plugin [installed correctly](https://github.com/myitcv/govim/blob/master/README.md), a minimal `.vimrc` is shown in:
+
+https://github.com/myitcv/govim/blob/master/testdriver/test.vim
+
+This exact file is used as the basis for all of the automated tests, so it will always be current.
+
 ### Why have you created `govim`? What is/was wrong with [`vim-go`](https://github.com/fatih/vim-go)?
 
 Firstly, I would like to acknowledge all the work that [@fatih](https://github.com/fatih), [@bhcleek](https://github.com/bhcleek) and contributors have put into `vim-go`. It's a phenomenal effort.
