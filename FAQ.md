@@ -6,7 +6,7 @@ https://github.com/myitcv/govim/blob/master/.travis.yml
 
 Other combinations of Vim and Go may work.
 
-For advice on building Vim from source, see https://github.com/Valloric/YouCompleteMe/wiki/Building-Vim-from-source.
+For advice on building Vim from source, see [here](https://github.com/Valloric/YouCompleteMe/wiki/Building-Vim-from-source)
 
 Neovim is not supported; see [#121](https://github.com/myitcv/govim/issues/121) for discussion about potentially adding such support.
 
