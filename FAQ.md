@@ -14,9 +14,7 @@ Neovim is not supported; see [#121](https://github.com/myitcv/govim/issues/121) 
 
 Assuming you have the plugin [installed correctly](https://github.com/myitcv/govim/blob/master/README.md), a minimal `.vimrc` is shown in:
 
-https://github.com/myitcv/govim/blob/master/testdriver/test.vim
-
-This exact file is used as the basis for all of the automated tests, so it will always be current.
+https://github.com/myitcv/govim/blob/master/minimal.vimrc
 
 ### Why have you created `govim`? What is/was wrong with [`vim-go`](https://github.com/fatih/vim-go)?
 
