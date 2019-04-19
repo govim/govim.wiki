@@ -1,12 +1,15 @@
-When you start `vim`/`gvim` with `govim`, a message is echoed to indicate the logfile location:
+When you start `vim`/`gvim` with `govim`, two message lines are echoed to indicate logfile locations:
 
 ```
-govim logfile: /tmp/govim_20190408_1042_13.819961893_335771637
+Vim channel logfile: /tmp/vim_channel_log_20190419_1845_20_dqevm8SCtQJr
+govim logfile: /tmp/govim_20190419_1845_21.086116082_138586290
 ```
 
 If this message is not longer visible, you can quickly see past messages using `:messages`.
 
-This log file captures all messages sent to/from `gopls` and `vim`/`gvim`. Each line is prefixed with the time of the log message. Some log lines are multi-line, in which case the exact same time prefix is used for each line (to retain alignment and make for easy reading/parsing). Multi-line messages to/from either `gopls`/`vim`/`gvim` are presented in blocks, e.g. (time prefix stripped for easy of reading):
+The `govim` log file captures all messages sent to/from `gopls` and `vim`/`gvim`; the Vim channel log file captures all the messages sent to/from `govim`. 
+
+Each line of the `govim` logfile is prefixed with the time of the log message. Some log lines are multi-line, in which case the exact same time prefix is used for each line (to retain alignment and make for easy reading/parsing). Multi-line messages to/from either `gopls`/`vim`/`gvim` are presented in blocks, e.g. (time prefix stripped for easy of reading):
 
 ```
 gopls server start =======================
