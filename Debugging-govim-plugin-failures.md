@@ -5,7 +5,7 @@ Vim channel logfile: /tmp/vim_channel_log_20190419_1845_20_dqevm8SCtQJr
 govim logfile: /tmp/govim_20190419_1845_21.086116082_138586290
 ```
 
-If this message is not longer visible, you can quickly see past messages using `:messages`.
+If these messages are no longer visible, you can see message history via `:messages`.
 
 The `govim` log file captures all messages sent to/from `gopls` and `vim`/`gvim`; the Vim channel log file captures all the messages sent to/from `govim`. 
 
