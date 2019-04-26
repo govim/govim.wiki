@@ -21,3 +21,13 @@ nmap <buffer> <Leader>h : <C-u>echo GOVIMHover()<CR>
 ```
 
 (See `:help mapleader` for details on the special `<Leader>` key)
+
+#### Customising key mappings
+
+`govim` defines some [default key mappings](https://github.com/myitcv/govim/blob/master/cmd/govim/ftplugin.go) within Go files. To override these, create an after-directory ftplugin:
+
+```vim
+" $HOME/.vim/after/ftplugin/go.vim
+
+nnoremap <buffer> <silent> <C-]> :hide GOVIMGoToDef<cr>
+```
