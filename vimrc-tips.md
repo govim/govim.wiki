@@ -30,7 +30,7 @@ nmap <buffer> <Leader>h : <C-u>echo GOVIMHover()<CR>
 
 #### 💡 Tip: customising key mappings
 
-`govim` defines some [default key mappings](https://github.com/myitcv/govim/blob/master/cmd/govim/ftplugin.go) within Go files. To override these, create an after-directory ftplugin:
+`govim` defines some [default key mappings](https://github.com/myitcv/govim/blob/master/ftplugin/go.vim) within Go files. To override these, create an after-directory ftplugin:
 
 ```vim
 " $HOME/.vim/after/ftplugin/go.vim
