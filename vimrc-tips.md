@@ -1,6 +1,12 @@
-[`minimal.vimrc`](https://github.com/myitcv/govim/blob/master/minimal.vimrc) shows the bare bones required in order to get `govim` up and running. This wiki includes some common settings that you might like to copy to your `.vimrc`.
+In this wiki we cover a bit more detail on what needs to be in your `.vimrc`/`.gvimrc`, followed by a number of tips and tricks with your configuration.
 
-#### Syntax highlighting
+#### What do I need in my `.vimrc`/`.gvimrc`?
+
+If you have a `.vimrc` file, [`minimal.vimrc`](https://github.com/myitcv/govim/blob/master/minimal.vimrc) shows the bare bones required in order to get `govim` up and running. 
+
+If you _only_ have a `.gvimrc` file (i.e. you do _not_ have a `.vimrc` file and only use GVim), then the [`minimal.vimrc`](https://github.com/myitcv/govim/blob/master/minimal.vimrc) settings should be superfluous; `gvim` is more "modern" out of the box. But if you are having issues, be sure to check you aren't unsetting/overriding the required values in [`minimal.vimrc`](https://github.com/myitcv/govim/blob/master/minimal.vimrc).
+
+#### 💡 Tip: syntax highlighting
 
 To turn on syntax highlighting for `*.go` files:
 
@@ -8,7 +14,7 @@ To turn on syntax highlighting for `*.go` files:
 syntax on
 ```
 
-#### Triggering "hover" information via a key mapping
+#### 💡 Tip: triggering "hover" information via a key mapping
 
 Unfortunately it is not (currently) possible to trigger a balloon that shows [hover information](https://github.com/myitcv/govim/wiki/govim-plugin-API#%EF%B8%8F-hover-information) via a key mapping (this is covered by [#117](https://github.com/myitcv/govim/issues/117)). 
 
@@ -22,7 +28,7 @@ nmap <buffer> <Leader>h : <C-u>echo GOVIMHover()<CR>
 
 (See `:help mapleader` for details on the special `<Leader>` key)
 
-#### Customising key mappings
+#### 💡 Tip: customising key mappings
 
 `govim` defines some [default key mappings](https://github.com/myitcv/govim/blob/master/cmd/govim/ftplugin.go) within Go files. To override these, create an after-directory ftplugin:
 
