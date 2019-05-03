@@ -37,3 +37,11 @@ nmap <buffer> <Leader>h : <C-u>echo GOVIMHover()<CR>
 
 nnoremap <buffer> <silent> <C-]> :hide GOVIMGoToDef<cr>
 ```
+
+#### 🔨 Fix: why does Vim flicker when I enter normal mode (leave exit insert mode)?
+
+[@mvdan](https://github.com/mvdan) tracked down [this article](https://www.johnhawthorn.com/2012/09/vi-escape-delays/) which explains the reason behind the delay and also a simple fix by adding the following to your `.vimrc`:
+
+```vim
+set timeoutlen=1000 ttimeoutlen=0
+```
