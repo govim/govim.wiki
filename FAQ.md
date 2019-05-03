@@ -32,14 +32,13 @@ With that said, there is absolutely nothing wrong with `vim-go`! Indeed, `vim-go
 * will, over time, allow a more usable API to establish itself
 * will allow for the use of existing developing tooling whilst working on `github.com/myitcv/govim/cmd/govim` (or any plugin that is build using `github.com/myitcv/govim` for that matter)
 
-### Why should I use `govim` over `vim-go`/`vim-lsp`/...?
+### Why should I use `govim` over `vim-go`/`vim-lsp`/...? Why is `govim` not language agnostic?
 
 Building on the [answer above](https://github.com/myitcv/govim/wiki/FAQ#why-have-you-created-govim-what-iswas-wrong-with-vim-go), `govim` was started as an experiment to test whether writing Vim8 plugins in Go would be easier, more fun etc. This answer adds my current (2019-04-18) personal ([myitcv](https://github.com/myitcv)) thoughts. Note however that I'm very willing to be steered in a different direction on any of these points and more!
 
-* there is no particular reason to prefer it over `vim-go` or `vim-lsp`. `vim-go` at least is far more mature in terms of code life. I've not tried `vim-lsp` with `gopls`
-* whilst there are (large) parts of `govim` that are language agnostic (because all its doing is talking LSP to `gopls`), having my stated goal be that `govim` is Go-specific (for now) feels like the most efficient way to iterate on the progress being made with `gopls` but also to flush out whether there are any Go-specific bits where the LSP spec itself needs to change
-* a language agnostic development plugin could emerge from `govim`... but again, not my primary goal right now
-* can I write a language agnostic LSP client plugin in Go using [`github.com/myitcv/govim`](https://godoc.org/github.com/myitcv/govim)? Absolutely; be my guest!
+* I focussed on `gopls` (and by extension, Go) in order to help quickly iterate on progress in `gopls`. Hence my goal was/is not "I don't want to support other languages/LSP implementations, ever"; rather, "I'm currently focussing on `gopls`"
+* there is therefore no particular reason to prefer it over `vim-go`, `vim-lsp`, `coc.nvim` or any of the other [related projects](https://github.com/myitcv/govim/wiki/Related-projects). `vim-go` at least is far more mature in terms of code life. I've not tried `vim-lsp` with `gopls`
+* whilst there are (large) parts of `govim` that are language agnostic (because all its doing is talking LSP to `gopls`), having my stated goal be that `govim` is Go-specific (for now) feels like the most efficient way to iterate on the progress being made with `gopls` but also to flush out whether there are any Go-specific bits where the LSP spec itself needs to change. Making `govim` (or some derivative of it) language agnostic is being tracked in https://github.com/myitcv/govim/issues/194, but again, this not my primary goal right now
 
 ### Is anyone actually using `govim`? 
 
