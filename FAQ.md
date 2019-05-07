@@ -18,6 +18,8 @@ https://github.com/myitcv/govim/blob/master/minimal.vimrc
 
 ### Why have you created `govim`? What is/was wrong with [`vim-go`](https://github.com/fatih/vim-go)?
 
+_This question and the one that follows are also covered in two talks I gave, YouTube recordings of which are available: [London Gophers](https://www.youtube.com/watch?v=bNFl7HcyDao) and [Vim London](https://www.youtube.com/watch?v=qj81tDDqzrQ)._
+
 Firstly, I would like to acknowledge all the work that [@fatih](https://github.com/fatih), [@bhcleek](https://github.com/bhcleek) and contributors have put into `vim-go`. It's a phenomenal effort.
 
 Secondly, some history. `vim-go` predates the [channel support](https://vimhelp.org/channel.txt.html) in Vim8. As such the way it emerged and evolved is very much a function of the world that existed back in 2014.
