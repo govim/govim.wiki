@@ -14,7 +14,7 @@ Neovim is not supported; see [#121](https://github.com/myitcv/govim/issues/121) 
 
 Assuming you have the plugin [installed correctly](https://github.com/myitcv/govim/blob/master/README.md), a minimal `.vimrc` is shown in:
 
-https://github.com/myitcv/govim/blob/master/minimal.vimrc
+https://github.com/myitcv/govim/blob/master/cmd/govim/config/minimal.vimrc
 
 ### Why have you created `govim`? What is/was wrong with [`vim-go`](https://github.com/fatih/vim-go)?
 
@@ -42,6 +42,6 @@ Building on the [answer above](https://github.com/myitcv/govim/wiki/FAQ#why-have
 * there is therefore no particular reason to prefer it over `vim-go`, `vim-lsp`, `coc.nvim` or any of the other [related projects](https://github.com/myitcv/govim/wiki/Related-projects). `vim-go` at least is far more mature in terms of code life. I've not tried `vim-lsp` with `gopls`
 * whilst there are (large) parts of `govim` that are language agnostic (because all its doing is talking LSP to `gopls`), having my stated goal be that `govim` is Go-specific (for now) feels like the most efficient way to iterate on the progress being made with `gopls` but also to flush out whether there are any Go-specific bits where the LSP spec itself needs to change. Making `govim` (or some derivative of it) language agnostic is being tracked in https://github.com/myitcv/govim/issues/194, but again, this not my primary goal right now
 
-### Is anyone actually using `govim`? 
+### Is anyone actually using `govim`?
 
 At least one person ([me](https://github.com/myitcv)!) is using it 100% of the time, as a direct replacement for `vim-go`. Yes there are rough edges, but it's easy(ish) to iron out those rough edges, and the speed benefits of `gopls` make it vastly preferable.

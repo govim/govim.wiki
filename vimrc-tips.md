@@ -2,9 +2,9 @@ In this wiki we cover a bit more detail on what needs to be in your `.vimrc`/`.g
 
 #### What do I need in my `.vimrc`/`.gvimrc`?
 
-If you have a `.vimrc` file, [`minimal.vimrc`](https://github.com/myitcv/govim/blob/master/minimal.vimrc) shows the bare bones required in order to get `govim` up and running. 
+If you have a `.vimrc` file, [`minimal.vimrc`](https://github.com/myitcv/govim/blob/master/cmd/govim/config/minimal.vimrc) shows the bare bones required in order to get `govim` up and running.
 
-If you _only_ have a `.gvimrc` file (i.e. you do _not_ have a `.vimrc` file and only use GVim), then the [`minimal.vimrc`](https://github.com/myitcv/govim/blob/master/minimal.vimrc) settings should be superfluous; `gvim` is more "modern" out of the box. But if you are having issues, be sure to check you aren't unsetting/overriding the required values in [`minimal.vimrc`](https://github.com/myitcv/govim/blob/master/minimal.vimrc).
+If you _only_ have a `.gvimrc` file (i.e. you do _not_ have a `.vimrc` file and only use GVim), then the [`minimal.vimrc`](https://github.com/myitcv/govim/blob/master/cmd/govim/config/minimal.vimrc) settings should be superfluous; `gvim` is more "modern" out of the box. But if you are having issues, be sure to check you aren't unsetting/overriding the required values in [`minimal.vimrc`](https://github.com/myitcv/govim/blob/master/cmd/govim/config/minimal.vimrc).
 
 #### 💡 Tip: syntax highlighting
 
@@ -16,9 +16,9 @@ syntax on
 
 #### 💡 Tip: triggering "hover" information via a key mapping
 
-Unfortunately it is not (currently) possible to trigger a balloon that shows [hover information](https://github.com/myitcv/govim/wiki/govim-plugin-API#%EF%B8%8F-hover-information) via a key mapping (this is covered by [#117](https://github.com/myitcv/govim/issues/117)). 
+Unfortunately it is not (currently) possible to trigger a balloon that shows [hover information](https://github.com/myitcv/govim/wiki/govim-plugin-API#%EF%B8%8F-hover-information) via a key mapping (this is covered by [#117](https://github.com/myitcv/govim/issues/117)).
 
-For this reason the `GOVIMHover` function is provided. It returns a string with the exact same contents of the hover information, but using the cursor position not the mouse position. 
+For this reason the `GOVIMHover` function is provided. It returns a string with the exact same contents of the hover information, but using the cursor position not the mouse position.
 
 You can create a mapping to echo this information to the status line for example:
 
