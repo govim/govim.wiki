@@ -40,13 +40,13 @@ vim end =======================
 This way you can then use `awk` or similar to filter messages sent to/from either/both side(s):
 
 ```
-$ cat logfile | awk '/gopls server start =======================$/{flag=1}/gopls server end =======================$/{print;flag=0}flag'
+$ cat logfile | awk '/gopls (server|client) start =======================$/{flag=1}/gopls (server|client) end =======================$/{print;flag=0}flag'
 ```
 
 or for the non-inclusive version:
 
 ```
-$ cat logfile | awk '/gopls server start =======================$/{flag=1;next}/gopls server end =======================$/{flag=0}flag'
+$ cat logfile | awk '/gopls (server|client) start =======================$/{flag=1;next}/gopls (server|client) end =======================$/{flag=0}flag'
 ```
 
 The block identifiers are:
