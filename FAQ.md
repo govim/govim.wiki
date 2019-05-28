@@ -16,6 +16,12 @@ Assuming you have the plugin [installed correctly](https://github.com/myitcv/gov
 
 https://github.com/myitcv/govim/blob/master/cmd/govim/config/minimal.vimrc
 
+### What plugins does `govim` (not) work with?
+
+`govim` is a Vim8 plugin like any other. In that respect it should work with any other Vim8 plugin, unless there is a clash in terms of the functionality/approach between the two. We maintain a WIP list of any known clashes here:
+
+* [Valloric/YouCompleteMe](https://github.com/Valloric/YouCompleteMe) - both share the same goal of providing language features like auto complete, go to definition, find all references etc. Hence, per [this exchange](https://github.com/Valloric/YouCompleteMe/issues/3408#issuecomment-496032854), `govim` and YCM should not be used together. [#202](https://github.com/myitcv/govim/issues/202) tracks documenting how to achieve `.`-initiated completions
+
 ### Why have you created `govim`? What is/was wrong with [`vim-go`](https://github.com/fatih/vim-go)?
 
 _This question and the one that follows are also covered in two talks I gave, YouTube recordings of which are available: [London Gophers](https://www.youtube.com/watch?v=bNFl7HcyDao) and [Vim London](https://www.youtube.com/watch?v=qj81tDDqzrQ)._
