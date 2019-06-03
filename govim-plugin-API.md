@@ -1,12 +1,12 @@
 ## Status
 
-Alpha: largely working, but there are a number of [`gopls` issues to be worked through/out](https://github.com/myitcv/govim/issues?q=is%3Aopen+is%3Aissue+label%3Aonhold). 
+Alpha: largely working, but there are a number of [`gopls` issues to be worked through/out](https://github.com/myitcv/govim/issues?q=is%3Aopen+is%3Aissue+label%3Aonhold).
 
-## So what can the [`govim`](https://godoc.org/github.com/myitcv/govim/cmd/govim) plugin do? 
+## So what can the [`govim`](https://godoc.org/github.com/myitcv/govim/cmd/govim) plugin do?
 
-`govim` is largely driven by [`gopls`](https://godoc.org/golang.org/x/tools/cmd/gopls), the Language Server Protocol server for Go. 
+`govim` is largely driven by [`gopls`](https://godoc.org/golang.org/x/tools/cmd/gopls), the Language Server Protocol server for Go.
 
-#### ❇️ Hover information 
+#### ❇️ Hover information
 
 Provide the user with more context  on the item under the mouse. Simply hover over an identifier to see a popup with type/signature details.
 
@@ -14,13 +14,16 @@ Provide the user with more context  on the item under the mouse. Simply hover ov
 
 #### ❇️ Format-on-save
 
-Automatically format `.go` files as they are saved. Configure which tool to use via a global variable. 
+Automatically format `.go` files as they are saved. Configure which tool to use via the
+`govim` config function using the `"FormatOnSave"` key.
 
 The plugin default is:
 
 ```
-let g:govim_format_on_save = "goimports"
+call govim#config#Set("FormatOnSave", "goimports")
 ```
+
+For the list of valid values see [the `go doc` for `FormatOnSave`](https://godoc.org/github.com/myitcv/govim/cmd/govim/config#FormatOnSave)
 
 See [ the `config` package](https://godoc.org/github.com/myitcv/govim/cmd/govim/config) for more all valid options and more details.
 
