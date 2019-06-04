@@ -45,3 +45,14 @@ nnoremap <buffer> <silent> <C-]> :hide GOVIMGoToDef<cr>
 ```vim
 set timeoutlen=1000 ttimeoutlen=0
 ```
+
+#### 💡 Tip: mapping to open quickfix window without shifting focus
+
+The following mappings map the `<F2>` key to open the quickfix window if there are errors but does _not_ shift focus to the quickfix window (unlike the `:cw` command):
+
+```vim
+nmap <buffer> <F2> :cw | if len(getqflist()) > 0 | :wincmd p | endif<CR>
+imap <buffer> <F2> <C-O>:cw | if len(getqflist()) > 0 | :wincmd p | endif<CR>
+```
+
+[#277](https://github.com/myitcv/govim/issues/277) is tracking the ability to automatically open/close the quickfix window as and when there are errors/not.
