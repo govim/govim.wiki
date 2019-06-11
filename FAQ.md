@@ -8,7 +8,7 @@ Other combinations of Vim and Go may work.
 
 For advice on building Vim from source, see [here](https://github.com/Valloric/YouCompleteMe/wiki/Building-Vim-from-source)
 
-Neovim is not supported; see [#121](https://github.com/myitcv/govim/issues/121) for discussion about potentially adding such support.
+Neovim is not yet supported; see [#121](https://github.com/myitcv/govim/issues/121) for discussion about potentially adding such support.
 
 ### What do I need in my `.vimrc`?
 
