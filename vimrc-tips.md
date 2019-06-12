@@ -53,9 +53,11 @@ The following mappings map the `<F2>` key to open the quickfix window if there a
 ```vim
 " $HOME/.vim/after/ftplugin/go.vim
 
-nmap <buffer> <F2> :cw | if len(getqflist()) > 0 | :wincmd p | endif<CR>
-imap <buffer> <F2> <C-O>:cw | if len(getqflist()) > 0 | :wincmd p | endif<CR>
+nmap <buffer> <F2> :execute "GOVIMQuickfixDiagnostics" ^V| cw ^V| if len(getqflist()) > 0 && getwininfo(win_getid())[0].quickfix == 1 ^V| :wincmd p ^V| endif<CR>
+imap <buffer> <F2> <C-O>:execute "GOVIMQuickfixDiagnostics" ^V| cw ^V| if len(getqflist()) > 0 && getwininfo(win_getid())[0].quickfix == 1 ^V| :wincmd p ^V| endif<CR>
 ```
+
+_Note: `^V|` is achieved by typing `<C-v>v|`_
 
 As noted in the comment, these mappings should be added to the `$HOME/.vim/after/ftplugin/go.vim` file, not your `.vimrc` (or equivalent).
 
