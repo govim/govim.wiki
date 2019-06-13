@@ -62,3 +62,25 @@ _Note: `^V|` is achieved by typing `<C-v>v|`_
 As noted in the comment, these mappings should be added to the `$HOME/.vim/after/ftplugin/go.vim` file, not your `.vimrc` (or equivalent).
 
 [#277](https://github.com/myitcv/govim/issues/277) is tracking the ability to automatically open/close the quickfix window as and when there are errors/not.
+
+#### 🔨 Fix: `Unknown function: govim#config#Set` when using Vim8 packages to load `govim`
+
+If you use Vim8 packages to load `govim` and have calls to `govim#config#Set` in your `.vimrc`, you will see errors like:
+
+```
+Error detected while processing /home/myitcv/.vimrc:
+E117: Unknown function: govim#config#Set
+```
+
+Vim8 packages get loaded _after_ the user's `.vimrc`. Hence the config autoload functions will not yet be available.
+
+As a workaround, put all the calls to `govim#config#Set` at the end of your `.vimrc` and simply preface them as follows:
+
+```vim
+...
+" force load Vim8 packages early
+packloadall
+call govim#config#Set("FormatOnSave", "")
+```
+
+A better solution for this is being tracked in https://github.com/myitcv/govim/issues/301
