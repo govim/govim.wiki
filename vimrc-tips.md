@@ -79,7 +79,7 @@ As a workaround, put all the calls to `govim#config#Set` at the end of your `.vi
 ```vim
 ...
 " force load Vim8 packages early
-packloadall
+packadd govim
 call govim#config#Set("FormatOnSave", "")
 ```
 
