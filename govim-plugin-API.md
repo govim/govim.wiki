@@ -47,6 +47,12 @@ Code diagnostics (compile, vet errors and the like) in the quickfix window.
 
 [<sup><sub>🎬</sub></sup> Demo](https://youtu.be/HI67P0_Zb7s)
 
+#### ❇️ Find references
+
+Find references to the identifier under the cursor. 
+
+<sup><sub>🎬</sub></sup> _Demo to follow_
+
 ## Configuration
 
 `govim` supports user-set configuration, via a `.vimrc` or similar. The variables that can be set are described in the [`config` package](https://godoc.org/github.com/myitcv/govim/cmd/govim/config).
