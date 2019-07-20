@@ -78,3 +78,63 @@ $ git clone https://go.googlesource.com/tools
 $ go mod edit -replace golang.org/x/tools=./tools
 $ ./_scripts/runDockerRun.sh
 ```
+
+### Improving your code/debug iteration speed
+
+Some of the `govim` plugin testscripts are slow. Therefore running `go test -short` is your friend.
+
+If you want to run a specific test script, then use `go test -run`, for example to run the `cmd/govim/testdata/stringfn.txt` testscript:
+
+```
+$ go test -run 'TestScripts/scripts/^stringfn$' ./cmd/govim
+```
+
+### Debugging test failures
+
+The output of `go test` gives a clear indication of which tests/testscripts have failed. For example:
+
+```
+$ go test -short -count=1 github.com/myitcv/govim/...
+ok      github.com/myitcv/govim 0.864s
+--- FAIL: TestScripts (4.21s)
+    --- FAIL: TestScripts/scripts (0.00s)
+        --- FAIL: TestScripts/scripts/stringfn (1.09s)
+            testscript.go:308:
+                # Test that GOVIMStringFn works
+                # No range (0.831s)
+                > vim ex 'e main.go'
+                > vim ex 'call cursor(7,1) | GOVIMStringFn crypto/sha256.Sum256 encoding/hex.EncodeToString'
+                > vim ex 'w'
+                > cmp main.go main.go.golden1
+                [diff -main.go +main.go.golden1]
+                 package main
+
+                 import "fmt"
+
+                 func main() {
+                        fmt.Println(`
+                -9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+                +rubbish
+                 `)
+                        fmt.Println("test")
+                 }
+
+                FAIL: testdata/stringfn.txt:7: main.go and main.go.golden1 differ
+
+FAIL
+FAIL    github.com/myitcv/govim/cmd/govim       4.226s
+...
+```
+
+The simplest way to debug such a failure is to run the specific script and enable `govim` logging to stderr:
+
+```
+$ GOVIM_TESTSCRIPT_STDERR=true go test -count=1 -v -run 'TestScripts/scripts/^stringfn$' ./cmd/govim
+=== RUN   TestScripts
+=== RUN   TestScripts/scripts
+=== RUN   TestScripts/scripts/stringfn
+=== PAUSE TestScripts/scripts/stringfn
+=== CONT  TestScripts/scripts/stringfn
+Waiting for govim connection on 127.0.0.1:33147...
+...
+```
