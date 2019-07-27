@@ -23,7 +23,7 @@ For this reason the `GOVIMHover` function is provided. It returns a string with 
 You can create a mapping to echo this information to the status line for example:
 
 ```vim
-nmap <buffer> <Leader>h : <C-u>echo GOVIMHover()<CR>
+nmap <buffer> <Leader>h : <C-u>call GOVIMHover()<CR>
 ```
 
 (See `:help mapleader` for details on the special `<Leader>` key)
