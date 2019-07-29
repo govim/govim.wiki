@@ -83,4 +83,12 @@ packadd govim
 call govim#config#Set("FormatOnSave", "")
 ```
 
-A better solution for this is being tracked in https://github.com/myitcv/govim/issues/301
+#### 💡 Tip: show error signs in the number column
+
+If you already have line numbers shown, having an additional gutter to the left for error signs (markers which correspond to errors in the quickfix window) can take up valuable screen real estate. Instead, configure Vim to show signs in the number column via:
+
+```
+set signcolumn=number
+```
+
+This requires Vim `>= v8.1.1564`
