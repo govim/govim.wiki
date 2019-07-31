@@ -111,3 +111,7 @@ call govim#config#Set("ExperimentalMouseTriggeredHoverPopupOptions", {
 ```
 
 See `:help popup_create-arguments` for details of the various options that can be set for `ExperimentalMouseTriggeredHoverPopupOptions` and `ExperimentalCursorTriggeredHoverPopupOptions`. The only difference is that `"line"` and `"col"` are interpreted as values relative to the mouse/cursor position.
+
+#### 💡 Tip: auto-insert closing parentheses, braces, quotes etc
+
+Vim does not have such a feature by default, but the excellent https://github.com/jiangmiao/auto-pairs plugin does. In the future we may look to distribute this with `govim` for a nice out-of-the-box experience. 
