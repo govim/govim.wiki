@@ -92,3 +92,22 @@ set signcolumn=number
 ```
 
 This requires Vim `>= v8.1.1564`
+
+#### 💡 Tip: show hover popups below-and-to-the-right of the mouse/cursor
+
+The current default of placing hover popups above-and-to-the-right might not be to your taste; you might prefer the old Vim "balloon" default of below-and-to-the-right. If that is the case, you can configure things differently. Add something like this to your `.vimrc`:
+
+```vim
+call govim#config#Set("ExperimentalMouseTriggeredHoverPopupOptions", {
+      \ "mousemoved": "any",
+      \ "pos": "topleft",
+      \ "line": +1,
+      \ "col": 0,
+      \ "moved": "any",
+      \ "wrap": v:false,
+      \ "close": "click",
+      \ "padding": [0, 1, 0, 1],
+      \})
+```
+
+See `:help popup_create-arguments` for details of the various options that can be set for `ExperimentalMouseTriggeredHoverPopupOptions` and `ExperimentalCursorTriggeredHoverPopupOptions`. The only difference is that `"line"` and `"col"` are interpreted as values relative to the mouse/cursor position.
