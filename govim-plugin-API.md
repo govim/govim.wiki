@@ -8,7 +8,7 @@ Alpha: largely working, but there are a number of [`gopls` issues to be worked t
 
 #### ❇️ Hover information
 
-Provide the user with more context  on the item under the mouse. Simply hover over an identifier to see a popup with type/signature details.
+Provide the user with more context  on the item under the mouse. Simply hover over an identifier with the mouse to see a popup with type/signature details. To trigger hover information via a key mapping, see [this tip](https://github.com/myitcv/govim/wiki/vimrc-tips#-tip-triggering-hover-information-via-a-key-mapping).
 
 [<sup><sub>🎬</sub></sup> Demo](https://youtu.be/I_USZHU3Isg)
 
