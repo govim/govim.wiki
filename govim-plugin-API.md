@@ -31,25 +31,25 @@ See [ the `config` package](https://godoc.org/github.com/myitcv/govim/cmd/govim/
 
 #### ❇️ Code completion
 
-Provide completion suggestions at the cursor.
+Provide completion suggestions at the cursor. Code completion is triggered by the key combination `<C-x><C-o>` (see `:help i_CTRL-X_CTRL-O`) which translates as "holding down the left control key, press `x` and then `o`". If you prefer you can define a different key combination to trigger completion, or alternatively some plugins allow you to have completion be auto-triggered as you type.
 
 [<sup><sub>🎬</sub></sup> Demo](https://youtu.be/9Q-GIEZ52Sg)
 
 #### ❇️ Go-to definition
 
-Jump to the definition of the identifier under the cursor.
+Jump to the definition of the identifier under the cursor. Go-to definition is triggered by the `<C-]>` combination which translates as "holding down the left control key, press `]`". Alternatively you can use `<C-LeftMouse>`. To jump back to the usage site, use `<C-t>` or `<C-RightMouse>`. These default mappings are defined [here](https://github.com/myitcv/govim/blob/master/ftplugin/go.vim). 
 
 [<sup><sub>🎬</sub></sup> Demo](https://youtu.be/b9-QUhDE9Ug)
 
 #### ❇️ Quickfix diagnostics
 
-Code diagnostics (compile, vet errors and the like) in the quickfix window.
+Code diagnostics (compile, vet errors and the like) in the quickfix window. The quickfix window does not open by default. Instead you need to use `:cwindow`, which will open the quickfix window but only if there are errors. If the focus shifting of `:cwindow` and `:copen` is frustrating for you, see [this tip](https://github.com/myitcv/govim/wiki/vimrc-tips#-tip-mapping-to-open-quickfix-window-without-shifting-focus)
 
 [<sup><sub>🎬</sub></sup> Demo](https://youtu.be/HI67P0_Zb7s)
 
 #### ❇️ Find references
 
-Find references to the identifier under the cursor. 
+Find references to the identifier under the cursor. Simply call the `:GOVIMReferences` command, and the quickfix window will be populated with all references to the identifier, with the definition always listed first.
 
 <sup><sub>🎬</sub></sup> _Demo to follow_
 
