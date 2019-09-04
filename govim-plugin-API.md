@@ -53,6 +53,32 @@ Find references to the identifier under the cursor. Simply call the `:GOVIMRefer
 
 <sup><sub>🎬</sub></sup> _Demo to follow_
 
+#### ❇️ Using standard library string functions
+
+When working in Vim, it's common to find yourself thinking "if only I could call function `X` from the standard library on the text I have selected."
+
+With the `GOVIMStringFn` that's possible. Consider the following example:
+
+```go
+var r = regexp.MustCompile(`This is a test. What happens to / in here?`)
+```
+
+If we visually select (using `<C-v>` in normal mode) the text block between the back-ticks and then call:
+
+```
+:'<,'>GOVIMStringFn regexp.QuoteMeta
+```
+
+we will be left with:
+
+```go
+var r = regexp.MustCompile(`This is a test\. What happens to / in here\?`)
+```
+
+A [limited number](https://github.com/myitcv/govim/blob/master/cmd/govim/internal/stringfns/stringfns.go) of `string` and `[]byte`-based standard library functions are currently supported. Please [raise issues](https://github.com/myitcv/govim/issues/new) if you find critical functions missing.
+
+<sup><sub>🎬</sub></sup> _Demo to follow_
+
 ## Configuration
 
 `govim` supports user-set configuration, via a `.vimrc` or similar. The variables that can be set are described in the [`config` package](https://godoc.org/github.com/myitcv/govim/cmd/govim/config).
