@@ -18,9 +18,11 @@ syntax on
 
 The `GOVIMHover` function triggers hover information to be shown for the identifier under the cursor as opposed to the mouse. This is very useful for people who tend to use the keyboard as much (if not more) than the mouse.
 
-You can create a mapping to call this function, by adding something like the following to your `$HOME/.vim/ftplugin/go.vim` file:
+You can create a mapping to call this function, by adding something like the following: 
 
 ```vim
+" $HOME/.vim/ftplugin/go.vim
+
 nmap <silent> <buffer> <Leader>h : <C-u>call GOVIMHover()<CR>
 ```
 
@@ -41,6 +43,8 @@ nnoremap <buffer> <silent> <C-]> :hide GOVIMGoToDef<cr>
 [@mvdan](https://github.com/mvdan) tracked down [this article](https://www.johnhawthorn.com/2012/09/vi-escape-delays/) which explains the reason behind the delay and also a simple fix by adding the following to your `.vimrc`:
 
 ```vim
+" $HOME/.vimrc
+
 set timeoutlen=1000 ttimeoutlen=0
 ```
 
@@ -75,6 +79,8 @@ Vim8 packages get loaded _after_ the user's `.vimrc`. Hence the config autoload 
 As a workaround, put all the calls to `govim#config#Set` at the end of your `.vimrc` and simply preface them as follows:
 
 ```vim
+" $HOME/.vimrc
+
 ...
 " force load Vim8 packages early
 packadd govim
@@ -85,7 +91,9 @@ call govim#config#Set("FormatOnSave", "")
 
 If you already have line numbers shown, having an additional gutter to the left for error signs (markers which correspond to errors in the quickfix window) can take up valuable screen real estate. Instead, configure Vim to show signs in the number column via:
 
-```
+```vim
+" $HOME/.vimrc
+
 set signcolumn=number
 ```
 
@@ -96,6 +104,8 @@ This requires Vim `>= v8.1.1564`
 The current default of placing hover popups above-and-to-the-right might not be to your taste; you might prefer the old Vim "balloon" default of below-and-to-the-right. If that is the case, you can configure things differently. Add something like this to your `.vimrc`:
 
 ```vim
+" $HOME/.vimrc
+
 call govim#config#Set("ExperimentalMouseTriggeredHoverPopupOptions", {
       \ "mousemoved": "any",
       \ "pos": "topleft",
