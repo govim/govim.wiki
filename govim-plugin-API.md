@@ -53,6 +53,12 @@ Find references to the identifier under the cursor. Simply call the `:GOVIMRefer
 
 <sup><sub>🎬</sub></sup> _Demo to follow_
 
+#### ❇️ Renaming symbols
+
+Rename the symbol under the cursor. Simply call the `:GOVIMRename` command and you will be prompted for a new name.
+
+<sup><sub>🎬</sub></sup> _Demo to follow_
+
 #### ❇️ Using standard library string functions
 
 When working in Vim, it's common to find yourself thinking "if only I could call function `X` from the standard library on the text I have selected."
