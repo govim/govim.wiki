@@ -16,14 +16,12 @@ syntax on
 
 #### 💡 Tip: triggering "hover" information via a key mapping
 
-Unfortunately it is not (currently) possible to trigger a balloon that shows [hover information](https://github.com/myitcv/govim/wiki/govim-plugin-API#%EF%B8%8F-hover-information) via a key mapping (this is covered by [#117](https://github.com/myitcv/govim/issues/117)).
+The `GOVIMHover` function triggers hover information to be shown for the identifier under the cursor as opposed to the mouse. This is very useful for people who tend to use the keyboard as much (if not more) than the mouse.
 
-For this reason the `GOVIMHover` function is provided. It returns a string with the exact same contents of the hover information, but using the cursor position not the mouse position.
-
-You can create a mapping to echo this information to the status line for example:
+You can create a mapping to call this function, by adding something like the following to your `$HOME/.vim/ftplugin/go.vim` file:
 
 ```vim
-nmap <buffer> <Leader>h : <C-u>call GOVIMHover()<CR>
+nmap <silent> <buffer> <Leader>h : <C-u>call GOVIMHover()<CR>
 ```
 
 (See `:help mapleader` for details on the special `<Leader>` key)
