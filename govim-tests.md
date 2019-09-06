@@ -1,4 +1,4 @@
-Tests for `github.com/myitcv/govim` and `github.com/myitcv/govim/cmd/govim` are written using [`testscript`](https://godoc.org/github.com/rogpeppe/go-internal/testscript) scripts. For each
+Tests for `github.com/govim/govim` and `github.com/govim/govim/cmd/govim` are written using [`testscript`](https://godoc.org/github.com/rogpeppe/go-internal/testscript) scripts. For each
 script, an instance of Vim is started with the `govim` plugin. The Vim instance can be controlled using the `vim`
 command. The `vim` command is based loosely on Vim's [channel commands](https://vimhelp.org/channel.txt.html#channel-commands):
 
@@ -31,11 +31,11 @@ vim normal h
 vim redraw
 ```
 
-See the scripts in [`testdata`](https://github.com/myitcv/govim/tree/master/cmd/govim/testdata) for more ideas/examples.
+See the scripts in [`testdata`](https://github.com/govim/govim/tree/master/cmd/govim/testdata) for more ideas/examples.
 
 ### Running tests - using `cmd/go`
 
-In order to run the `govim` tests, you will need need a working Vim installation (surprise, surprise). For more details, see [the wiki entry on minimum version requirements](https://github.com/myitcv/govim/wiki/FAQ#what-versions-of-vim-and-go-are-supported-with-govim).
+In order to run the `govim` tests, you will need need a working Vim installation (surprise, surprise). For more details, see [the wiki entry on minimum version requirements](https://github.com/govim/govim/wiki/FAQ#what-versions-of-vim-and-go-are-supported-with-govim).
 
 You will also need to set the `VIM_FLAVOR` environment variable to one of:
 
@@ -45,9 +45,9 @@ You will also need to set the `VIM_FLAVOR` environment variable to one of:
 Then you should be all set:
 
 ```
-$ go test -short github.com/myitcv/govim/...
-ok      github.com/myitcv/govim 1.377s
-ok      github.com/myitcv/govim/cmd/govim       6.185s
+$ go test -short github.com/govim/govim/...
+ok      github.com/govim/govim 1.377s
+ok      github.com/govim/govim/cmd/govim       6.185s
 ...
 ```
 
@@ -56,7 +56,7 @@ ok      github.com/myitcv/govim/cmd/govim       6.185s
 If you don't want to have to go through the rigmarole of installing Vim (perhaps you've made a change to `gopls` and want to verify everything still "works"), then you can use [Docker CE](https://docs.docker.com/install/).
 
 ```
-$ git clone https://github.com/myitcv/govim
+$ git clone https://github.com/govim/govim
 $ cd govim
 $ ./_scripts/buildGovimImage.sh
 $ ./_scripts/runDockerRun.sh
@@ -94,8 +94,8 @@ $ go test -run 'TestScripts/scripts/^stringfn$' ./cmd/govim
 The output of `go test` gives a clear indication of which tests/testscripts have failed. For example:
 
 ```
-$ go test -short -count=1 github.com/myitcv/govim/...
-ok      github.com/myitcv/govim 0.864s
+$ go test -short -count=1 github.com/govim/govim/...
+ok      github.com/govim/govim 0.864s
 --- FAIL: TestScripts (4.21s)
     --- FAIL: TestScripts/scripts (0.00s)
         --- FAIL: TestScripts/scripts/stringfn (1.09s)
@@ -122,7 +122,7 @@ ok      github.com/myitcv/govim 0.864s
                 FAIL: testdata/stringfn.txt:7: main.go and main.go.golden1 differ
 
 FAIL
-FAIL    github.com/myitcv/govim/cmd/govim       4.226s
+FAIL    github.com/govim/govim/cmd/govim       4.226s
 ...
 ```
 

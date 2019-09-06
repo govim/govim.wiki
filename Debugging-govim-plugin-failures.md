@@ -14,7 +14,7 @@ Each line of the `govim` logfile is prefixed with the time of the log message. S
 gopls server start =======================
 gopls.Hover() call; params:
 &protocol.TextDocumentPositionParams{
-    TextDocument: protocol.TextDocumentIdentifier{URI:"file:///home/myitcv/gostuff/src/github.com/myitcv/govim/govim.go"},
+    TextDocument: protocol.TextDocumentIdentifier{URI:"file:///home/myitcv/gostuff/src/github.com/govim/govim/govim.go"},
     Position:     protocol.Position{Line:42, Character:6},
 }
 gopls server end =======================
@@ -56,12 +56,12 @@ The block identifiers are:
 
 ### Running `govim` as a server
 
-Another way to debug a failure scenario is to run `github.com/myitcv/govim/cmd/govim` as a server from within the plugin directory (which depends on how you installed `govim`):
+Another way to debug a failure scenario is to run `github.com/govim/govim/cmd/govim` as a server from within the plugin directory (which depends on how you installed `govim`):
 
 ```
-$ go install github.com/myitcv/govim/cmd/govim golang.org/x/tools/cmd/gopls
+$ go install github.com/govim/govim/cmd/govim golang.org/x/tools/cmd/gopls
 $ export GOVIMTEST_SOCKET=localhost:8080 
-$ $(go list -f={{.Target}} github.com/myitcv/govim/cmd/govim) -tail \
+$ $(go list -f={{.Target}} github.com/govim/govim/cmd/govim) -tail \
     $(go list -f={{.Target}} golang.org/x/tools/cmd/gopls)
 ```
 
@@ -71,4 +71,4 @@ Then (in another terminal) start Vim using:
 $ GOVIMTEST_SOCKET=localhost:8080 vi
 ```
 
-You will see fairly extensive output in the terminal running `github.com/myitcv/govim/cmd/govim`
+You will see fairly extensive output in the terminal running `github.com/govim/govim/cmd/govim`

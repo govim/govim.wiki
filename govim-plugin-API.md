@@ -1,14 +1,14 @@
 ## Status
 
-Alpha: largely working, but there are a number of [`gopls` issues to be worked through/out](https://github.com/myitcv/govim/issues?q=is%3Aopen+is%3Aissue+label%3Aonhold).
+Alpha: largely working, but there are a number of [`gopls` issues to be worked through/out](https://github.com/govim/govim/issues?q=is%3Aopen+is%3Aissue+label%3Aonhold).
 
-## So what can the [`govim`](https://godoc.org/github.com/myitcv/govim/cmd/govim) plugin do?
+## So what can the [`govim`](https://godoc.org/github.com/govim/govim/cmd/govim) plugin do?
 
 `govim` is largely driven by [`gopls`](https://godoc.org/golang.org/x/tools/cmd/gopls), the Language Server Protocol server for Go.
 
 #### ❇️ Hover information
 
-Provide the user with more context  on the item under the mouse. Simply hover over an identifier with the mouse to see a popup with type/signature details. To trigger hover information via a key mapping, see [this tip](https://github.com/myitcv/govim/wiki/vimrc-tips#-tip-triggering-hover-information-via-a-key-mapping).
+Provide the user with more context  on the item under the mouse. Simply hover over an identifier with the mouse to see a popup with type/signature details. To trigger hover information via a key mapping, see [this tip](https://github.com/govim/govim/wiki/vimrc-tips#-tip-triggering-hover-information-via-a-key-mapping).
 
 [<sup><sub>🎬</sub></sup> Demo](https://youtu.be/I_USZHU3Isg)
 
@@ -23,9 +23,9 @@ The plugin default is:
 call govim#config#Set("FormatOnSave", "goimports")
 ```
 
-For the list of valid values see [the `go doc` for `FormatOnSave`](https://godoc.org/github.com/myitcv/govim/cmd/govim/config#FormatOnSave)
+For the list of valid values see [the `go doc` for `FormatOnSave`](https://godoc.org/github.com/govim/govim/cmd/govim/config#FormatOnSave)
 
-See [ the `config` package](https://godoc.org/github.com/myitcv/govim/cmd/govim/config) for more all valid options and more details.
+See [ the `config` package](https://godoc.org/github.com/govim/govim/cmd/govim/config) for more all valid options and more details.
 
 [<sup><sub>🎬</sub></sup> Demo](https://youtu.be/AjSPcjRNXFI)
 
@@ -37,13 +37,13 @@ Provide completion suggestions at the cursor. Code completion is triggered by th
 
 #### ❇️ Go-to definition
 
-Jump to the definition of the identifier under the cursor. Go-to definition is triggered by the `<C-]>` combination which translates as "holding down the left control key, press `]`". Alternatively you can use `<C-LeftMouse>`. To jump back to the usage site, use `<C-t>` or `<C-RightMouse>`. These default mappings are defined [here](https://github.com/myitcv/govim/blob/master/ftplugin/go.vim). 
+Jump to the definition of the identifier under the cursor. Go-to definition is triggered by the `<C-]>` combination which translates as "holding down the left control key, press `]`". Alternatively you can use `<C-LeftMouse>`. To jump back to the usage site, use `<C-t>` or `<C-RightMouse>`. These default mappings are defined [here](https://github.com/govim/govim/blob/master/ftplugin/go.vim). 
 
 [<sup><sub>🎬</sub></sup> Demo](https://youtu.be/b9-QUhDE9Ug)
 
 #### ❇️ Quickfix diagnostics
 
-Code diagnostics (compile, vet errors and the like) in the quickfix window. The quickfix window does not open by default. Instead you need to use `:cwindow`, which will open the quickfix window but only if there are errors. If the focus shifting of `:cwindow` and `:copen` is frustrating for you, see [this tip](https://github.com/myitcv/govim/wiki/vimrc-tips#-tip-mapping-to-open-quickfix-window-without-shifting-focus)
+Code diagnostics (compile, vet errors and the like) in the quickfix window. The quickfix window does not open by default. Instead you need to use `:cwindow`, which will open the quickfix window but only if there are errors. If the focus shifting of `:cwindow` and `:copen` is frustrating for you, see [this tip](https://github.com/govim/govim/wiki/vimrc-tips#-tip-mapping-to-open-quickfix-window-without-shifting-focus)
 
 [<sup><sub>🎬</sub></sup> Demo](https://youtu.be/HI67P0_Zb7s)
 
@@ -81,13 +81,13 @@ we will be left with:
 var r = regexp.MustCompile(`This is a test\. What happens to / in here\?`)
 ```
 
-A [limited number](https://github.com/myitcv/govim/blob/master/cmd/govim/internal/stringfns/stringfns.go) of `string` and `[]byte`-based standard library functions are currently supported. Please [raise issues](https://github.com/myitcv/govim/issues/new) if you find critical functions missing.
+A [limited number](https://github.com/govim/govim/blob/master/cmd/govim/internal/stringfns/stringfns.go) of `string` and `[]byte`-based standard library functions are currently supported. Please [raise issues](https://github.com/govim/govim/issues/new) if you find critical functions missing.
 
 <sup><sub>🎬</sub></sup> _Demo to follow_
 
 ## Configuration
 
-`govim` supports user-set configuration, via a `.vimrc` or similar. The variables that can be set are described in the [`config` package](https://godoc.org/github.com/myitcv/govim/cmd/govim/config).
+`govim` supports user-set configuration, via a `.vimrc` or similar. The variables that can be set are described in the [`config` package](https://godoc.org/github.com/govim/govim/cmd/govim/config).
 
 ## Work-in-progress
 
@@ -95,13 +95,13 @@ The following features are work-in-progress.
 
 #### ✴️ Formatting a range
 
-To follow in [#42](https://github.com/myitcv/govim/pull/42)
+To follow in [#42](https://github.com/govim/govim/pull/42)
 
 _<sup><sub>🎬</sub></sup> Demo to follow_
 
 #### ✴️ AST-based syntax highlighting
 
-To follow in [#24](https://github.com/myitcv/govim/pull/24). Use [`go/ast`](https://godoc.org/go/ast) to syntax highlight a file instead of Vim's regex-based syntax definitions. More accurate and potentially faster for very files.
+To follow in [#24](https://github.com/govim/govim/pull/24). Use [`go/ast`](https://godoc.org/go/ast) to syntax highlight a file instead of Vim's regex-based syntax definitions. More accurate and potentially faster for very files.
 
 _<sup><sub>🎬</sub></sup> Demo to follow_
 

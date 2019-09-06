@@ -2,9 +2,9 @@ In this wiki we cover a bit more detail on what needs to be in your `.vimrc`/`.g
 
 #### What do I need in my `.vimrc`/`.gvimrc`?
 
-If you have a `.vimrc` file, [`minimal.vimrc`](https://github.com/myitcv/govim/blob/master/cmd/govim/config/minimal.vimrc) shows the bare bones required in order to get `govim` up and running.
+If you have a `.vimrc` file, [`minimal.vimrc`](https://github.com/govim/govim/blob/master/cmd/govim/config/minimal.vimrc) shows the bare bones required in order to get `govim` up and running.
 
-If you _only_ have a `.gvimrc` file (i.e. you do _not_ have a `.vimrc` file and only use GVim), then the [`minimal.vimrc`](https://github.com/myitcv/govim/blob/master/cmd/govim/config/minimal.vimrc) settings should be superfluous; `gvim` is more "modern" out of the box. But if you are having issues, be sure to check you aren't unsetting/overriding the required values in [`minimal.vimrc`](https://github.com/myitcv/govim/blob/master/cmd/govim/config/minimal.vimrc).
+If you _only_ have a `.gvimrc` file (i.e. you do _not_ have a `.vimrc` file and only use GVim), then the [`minimal.vimrc`](https://github.com/govim/govim/blob/master/cmd/govim/config/minimal.vimrc) settings should be superfluous; `gvim` is more "modern" out of the box. But if you are having issues, be sure to check you aren't unsetting/overriding the required values in [`minimal.vimrc`](https://github.com/govim/govim/blob/master/cmd/govim/config/minimal.vimrc).
 
 #### 💡 Tip: syntax highlighting
 
@@ -30,7 +30,7 @@ nmap <silent> <buffer> <Leader>h : <C-u>call GOVIMHover()<CR>
 
 #### 💡 Tip: customising key mappings
 
-`govim` defines some [default key mappings](https://github.com/myitcv/govim/blob/master/ftplugin/go.vim) within Go files. To override these, create an after-directory ftplugin:
+`govim` defines some [default key mappings](https://github.com/govim/govim/blob/master/ftplugin/go.vim) within Go files. To override these, create an after-directory ftplugin:
 
 ```vim
 " $HOME/.vim/after/ftplugin/go.vim
@@ -63,7 +63,7 @@ _Note: `^V|` is achieved by typing `<C-v>v|`_
 
 As noted in the comment, these mappings should be added to the `$HOME/.vim/after/ftplugin/go.vim` file, not your `.vimrc` (or equivalent).
 
-[#277](https://github.com/myitcv/govim/issues/277) is tracking the ability to automatically open/close the quickfix window as and when there are errors/not.
+[#277](https://github.com/govim/govim/issues/277) is tracking the ability to automatically open/close the quickfix window as and when there are errors/not.
 
 #### 🔨 Fix: `Unknown function: govim#config#Set` when using Vim8 packages to load `govim`
 
