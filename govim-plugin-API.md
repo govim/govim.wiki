@@ -85,6 +85,12 @@ A [limited number](https://github.com/govim/govim/blob/master/cmd/govim/internal
 
 <sup><sub>🎬</sub></sup> _Demo to follow_
 
+#### ❇️ AST-oriented motions
+
+Move the cursor relative to the Go AST representation of the buffer contents. Vim defines some useful motions, for example `]]` (which can take a count) moves the cursor forward to the next `{` character in the first column (see `:help object-motions` for more information). However, we can be more precise with these motion definitions and talk in terms of the AST representation of the buffer we are editing.  The [`go/ast`](https://godoc.org/go/ast) package declares the types used to represent syntax trees for Go packages. `govim` now defines `]]` to be "move forward to the next start of a [file-level declaration](https://godoc.org/go/ast#Decl), i.e. [general (import, const, var or type)](https://godoc.org/go/ast#GenDecl) or [function](https://godoc.org/go/ast#FuncDecl) declaration. For the full list of motions currently defined, see [here](https://github.com/govim/govim/blob/master/ftplugin/go.vim).
+
+<sup><sub>🎬</sub></sup> _Demo to follow_
+
 ## Configuration
 
 `govim` supports user-set configuration, via a `.vimrc` or similar. The variables that can be set are described in the [`config` package](https://godoc.org/github.com/govim/govim/cmd/govim/config).
