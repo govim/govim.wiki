@@ -7,6 +7,10 @@ Contributions are very much welcome in the form of:
 See [`govim` tests](https://github.com/govim/govim/wiki/govim-tests) for details on how the modules in this repository
 are tested.
 
+### Mailing list
+
+[`govim-dev`](https://groups.google.com/forum/#!forum/govim-dev) is a development list for `govim`. Please feel free to join this list.
+
 ### Issue/Pull Request gardening
 
 * We follow the Go project's [commit message guidelines](https://golang.org/doc/contribute.html#commit_messages)
