@@ -1,13 +1,18 @@
-Flesh out notes for contributors:
+Contributions are very much welcome in the form of:
 
-* Issue/PR gardening including
-  * Name prefix strategy
-  * [WIP] prefix for PRs
-  * Labels
-  * Milestones
-* Wiki contributions
-* ...
+* feedback
+* issues
+* pull requests
 
+See [`govim` tests](https://github.com/govim/govim/wiki/govim-tests) for details on how the modules in this repository
+are tested.
+
+### Issue/Pull Request gardening
+
+* We follow the Go project's [commit message guidelines](https://golang.org/doc/contribute.html#commit_messages)
+* When creating a pull request, using the prefix `[WIP]` indicates that the PR is work-in-progress. It also has the effect of only running CI tests for the latest Vim and Go versions
+* We use [labels](https://github.com/govim/govim/labels) to categorise issues
+* We use two [milestones](https://github.com/govim/govim/milestones) to schedule work on issues: `Next` and `Unplanned`. `Next` indicates something is being looked at (soon), `Unplanned` is everything else
 
 ### The build matrix (WIP)
 * the [Travis build matrix](https://github.com/govim/govim/blob/master/.travis.yml) is code generated
