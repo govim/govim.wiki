@@ -138,3 +138,11 @@ $ GOVIM_TESTSCRIPT_STDERR=true go test -count=1 -v -run 'TestScripts/scripts/^st
 Waiting for govim connection on 127.0.0.1:33147...
 ...
 ```
+
+### Cron tests against `gopls`/`x/tools` `master`
+
+There is a daily cron-triggered build of `govim` `master` which tests against the `@master` version of `golang.org/x/tools/gopls` and `golang.org/x/tools`:
+
+https://travis-ci.org/govim/govim/builds
+
+Search for the builds that say `CRON` (there doesn't appear to be a way to filter the build list). Build notifications for failed builds also get sent to [`govim-dev`](https://groups.google.com/forum/#!forum/govim-dev). 
