@@ -65,7 +65,64 @@ Therefore, having a good commit message is important, because it gives others a 
 
 When merging pull requests we use [squash and merge](https://help.github.com/en/articles/about-pull-request-merges#squash-and-merge-your-pull-request-commits). However, we actually require all commits to have been squashed _before_ we merge. The reason being is that this forces the pull request author to write the commit message, rather than relying on the person merging to decide what to say when combining the commit messages from multiple commits.
 
-For a guide on how to squash commits please read:
+So let's walk through an example.
+
+Let's assume we are the user `govimgopher` and we want to contribute to the `govim` project. We start by forking the `govim` repository via the GitHub website.
+
+Then we clone the `govim` repository:
+
+```
+git clone https://github.com/govim/govim
+cd govim
+```
+
+At this point we want to configure this repository so that all branches are [automatically setup for rebase](https://git-scm.com/docs/git-config#Documentation/git-config.txt-branchautoSetupRebase):
+
+```
+git config branch.autosetuprebase always
+```
+
+Now we want to add our fork as another [remote](https://git-scm.com/docs/git-remote):
+
+```
+git remote add govimgopher https://github.com/govimgopher/govim
+```
+
+Now we have two remotes: `origin`, which is the main `govim` repository, and `govimgopher` which is our fork.
+
+Now we're ready to contribute our first change. We create a branch `b1` that tracks `origin/master` (that is the `master` branch of the main `govim` repository):
+
+```
+git checkout -b b1 origin/master
+```
+
+We now go ahead and make our changes, creating commits as we go. We push changes using:
+
+```
+git push govimgopher
+```
+
+If at any point we want to update our branch to become "current" with changes that have been merged into `origin/master` we simply:
+
+```
+git pull
+```
+
+You might be required to resolve conflicts as part of this. Follow the instructions the `git` commands give you in this case.
+
+Let's assume our pull request is close to complete, all requested changes/suggestions have been made. We now need to squash the commits and create a usable commit message. For this we use:
+
+```
+git rebase -i
+```
+
+When the rebase is complete you will need to force push if you have previously pushed:
+
+```
+git push -f govimgopher
+```
+
+For a more detailed guide on how to squash commits please read:
 
 http://gitready.com/advanced/2009/02/10/squashing-commits-with-rebase.html
 
