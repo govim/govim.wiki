@@ -131,7 +131,7 @@ $ git rebase -i
 When the rebase is complete you will need to force push if you have previously pushed:
 
 ```
-$ git push -f govimgopher
+$ git push —-force-with-lease govimgopher
 ```
 
 For a more detailed guide on how to squash commits please read:
