@@ -69,7 +69,9 @@ When merging pull requests we use [squash and merge](https://help.github.com/en/
 
 So let's walk through an example.
 
-Let's assume we are the GitHub user `govimgopher` and we want to contribute to the `govim` project. We start by forking the `govim` repository via the GitHub website.
+Let's assume we are the GitHub user `govimgopher` and we want to contribute to the `govim` project. We start by forking the `govim` repository via the GitHub website:
+
+![fork](https://user-images.githubusercontent.com/3374574/64620969-c30a2a80-d3dc-11e9-917f-b80a014b68d8.png)
 
 Then we clone the `govim` repository:
 
