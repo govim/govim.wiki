@@ -59,7 +59,7 @@ nmap <silent> <buffer> <F2> :execute "GOVIMQuickfixDiagnostics" ^V| cw ^V| if 
 imap <silent> <buffer> <F2> <C-O>:execute "GOVIMQuickfixDiagnostics" ^V| cw ^V| if len(getqflist()) > 0 && getwininfo(win_getid())[0].quickfix == 1 ^V| :wincmd p ^V| endif<CR>
 ```
 
-_Note: `^V|` is achieved by typing `<C-v>v|`_
+_Note: `^V|` is achieved by typing `<C-v>v|`. Or in long form: hold down left control, press `v`, press `v` again, release left control, then press `|`_
 
 As noted in the comment, these mappings should be added to the `$HOME/.vim/after/ftplugin/go.vim` file, not your `.vimrc` (or equivalent).
 
