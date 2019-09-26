@@ -123,3 +123,13 @@ See `:help popup_create-arguments` for details of the various options that can b
 #### 💡 Tip: auto-insert closing parentheses, braces, quotes etc
 
 Vim does not have such a feature by default, but the excellent https://github.com/jiangmiao/auto-pairs plugin does. In the future we may look to distribute this with `govim` for a nice out-of-the-box experience. 
+
+#### 💡 Tip: `govim` is trampling over my quickfix window - what can I do?
+
+By default, `govim` automatically populates the quickfix window with diagnostic errors reported by `gopls`. But it's easy to turn this off and only have it populate the quickfix window on demand. Simply add the following to your `.vimrc` (or equivalent):
+
+```
+call govim#config#Set("QuickfixAutoDiagnostics", 0)
+```
+
+Then use `:GOVIMCommandQuickfixDiagnostics` to populate the quickfix window with diagnostics. 
