@@ -1,3 +1,9 @@
+### First things first!
+
+First things first, make sure it's `govim` causing the problem! The simplest way to do this is to disable all plugins _except_ `govim` and then try and repro the problem. If you can still reproduce the problem [create an issue](https://github.com/govim/govim/issues/new). If the problem has gone away, start re-enabling plugins and work out which plugin(s) is (are) causing the problem. It might still be worth creating an issue at this point so the `govim` authors and others are aware of potential conflicts between plugins (it still might be a `govim` bug).
+
+### Log files
+
 The location of logfile locations is given by the `:GOVIMLogfilePaths` command:
 
 ```
