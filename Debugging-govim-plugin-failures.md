@@ -2,6 +2,19 @@
 
 First things first, make sure it's `govim` causing the problem! The simplest way to do this is to disable all plugins _except_ `govim` and then try and repro the problem. If you can still reproduce the problem [create an issue](https://github.com/govim/govim/issues/new). If the problem has gone away, start re-enabling plugins and work out which plugin(s) is (are) causing the problem. It might still be worth creating an issue at this point so the `govim` authors and others are aware of potential conflicts between plugins (it still might be a `govim` bug).
 
+### Setting `gopls` flags
+
+As of [35c32a5](https://github.com/govim/govim/commit/35c32a559f17b415543c62f4494c02de795a0c08), `GOVIM_GOPLS_FLAGS` can be set to pass additional flags to `gopls`. 
+
+For example, to look at traces in `gopls`:
+
+```
+export GOVIM_GOPLS_FLAGS="-ocagent=http://localhost:55678 -debug=localhost:6060"
+```
+
+Then follow the instructions [here](https://github.com/myitcv/gopls_debug) to use Jaeger to inspect traces.
+
+
 ### Log files
 
 The location of logfile locations is given by the `:GOVIMLogfilePaths` command:
