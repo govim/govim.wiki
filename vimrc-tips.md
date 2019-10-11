@@ -132,4 +132,4 @@ By default, `govim` automatically populates the quickfix window with diagnostic 
 call govim#config#Set("QuickfixAutoDiagnostics", 0)
 ```
 
-Then use `:GOVIMCommandQuickfixDiagnostics` to populate the quickfix window with diagnostics. 
+Then use `:GOVIMQuickfixDiagnostics` to populate the quickfix window with diagnostics. 
