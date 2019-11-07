@@ -91,3 +91,41 @@ $ GOVIMTEST_SOCKET=localhost:8080 vi
 ```
 
 You will see fairly extensive output in the terminal running `github.com/govim/govim/cmd/govim`
+
+### Running a custom version of `gopls`
+
+`govim` requires (pins) to a specific version of `gopls` in order to ensure consistent, reproducible behaviour. However there might be times when you need/want to specify a different version of `gopls`. On the understanding this is totally unsupported, please see the following instructions.
+
+Start by changing into the directory where `govim` is installed. This is clearly a function of how you [installed `govim`](https://github.com/govim/govim/blob/master/README.md#govim---go-development-plugin-for-vim8). For example with Vim8 packages you would:
+
+```
+cd ~/.vim/pack/plugins/start/govim
+```
+
+You now have two options:
+
+* `go get` a version of `gopls` and `x/tools`:
+
+```
+go get golang.org/x/tools/gopls@latest golang.org/x/tools@latest
+```
+
+* work from a local checkout of https://go.googlesource.com/tools (assumed to be at `/path/to/golang.org/x/tools`). This is useful if you need to try out a pending CL. Use this local checkout by:
+
+```
+go mod edit -replace golang.org/x/tools=/path/to/golang.org/x/tools -replace golang.org/x/tools/gopls=/path/to/golang.org/x/tools/gopls
+```
+
+Then launch Vim via:
+
+```
+GOVIM_ALWAYS_INSTALL=true vi
+```
+
+To "undo" this change, simply `git checkout .` from the directory where `govim` is installed. Then relaunch Vim via:
+
+```
+GOVIM_ALWAYS_INSTALL=true vim
+```
+
+Once you have re-run Vim once in this way you can return to launching in the usual way, i.e. with no `GOVIM_ALWAYS_INSTALL` env variable override.
