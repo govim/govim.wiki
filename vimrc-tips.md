@@ -132,4 +132,17 @@ By default, `govim` automatically populates the quickfix window with diagnostic 
 call govim#config#Set("QuickfixAutoDiagnostics", 0)
 ```
 
-Then use `:GOVIMQuickfixDiagnostics` to populate the quickfix window with diagnostics. 
+Then use `:GOVIMQuickfixDiagnostics` to populate the quickfix window with diagnostics.
+
+#### 💡 Tip: change gutter sign color(s)
+
+There are four different highlights defined by `govim`:
+- govimErr
+- govimWarn
+- govimInfo
+- govimHint
+
+The default values can be overridden in `.vimrc` to get custom colors that matches your theme, e.g.:
+```
+highlight govimErr ctermfg=15 ctermbg=1 guisp=Blue guifg=Blue
+```
