@@ -33,6 +33,12 @@ See [ the `config` package](https://godoc.org/github.com/govim/govim/cmd/govim/c
 
 Provide completion suggestions at the cursor. Code completion is triggered by the key combination `<C-x><C-o>` (see `:help i_CTRL-X_CTRL-O`) which translates as "holding down the left control key, press `x` and then `o`". If you prefer you can define a different key combination to trigger completion, or alternatively some plugins allow you to have completion be auto-triggered as you type.
 
+You can also enable completion of unimported standard library packages via:
+
+```
+call govim#config#Set("CompleteUnimported", 1) " 1 => true
+```
+
 [<sup><sub>🎬</sub></sup> Demo](https://youtu.be/9Q-GIEZ52Sg)
 
 #### ❇️ Go-to definition
