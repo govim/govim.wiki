@@ -35,21 +35,27 @@ See the scripts in [`testdata`](https://github.com/govim/govim/tree/master/cmd/g
 
 ### Running tests - using `cmd/go`
 
-In order to run the `govim` tests, you will need need a working Vim installation (surprise, surprise). For more details, see [the wiki entry on minimum version requirements](https://github.com/govim/govim/wiki/FAQ#what-versions-of-vim-and-go-are-supported-with-govim).
+To run tests via `cmd/go` you can either:
 
-You will also need to set the `VIM_FLAVOR` environment variable to one of:
-
-* `vim`
-* `gvim`
-
-Then you should be all set:
+* use a local Vim installation
+  * ensure you meet the [minimum version requirements](https://github.com/govim/govim/wiki/FAQ#what-versions-of-vim-and-go-are-supported-with-govim)
+  * set the `VIM_FLAVOR` environment variable to either `vim` or `gvim`
+  * run the tests, e.g.:
 
 ```
-$ go test -short github.com/govim/govim/...
-ok      github.com/govim/govim 1.377s
-ok      github.com/govim/govim/cmd/govim       6.185s
-...
+go test -short github.com/govim/govim/...
 ```
+
+* use [`dockexec`](https://github.com/mvdan/dockexec)
+  * install `dockexec`
+  * identify what version of Go and Vim you want to test with from [the build matrix](https://github.com/govim/govim/blob/master/.travis.yml)
+  * run the tests, substituting Go and Vim versions as appropriate, and setting `VIM_FLAVOR` to either `vim` or `gvim`: 
+
+```
+go test -exec="dockexec govim/govim:go1.13.4_vim_v8.1.2253_v1 -t -e VIM_FLAVOR=vim" -count=1 -v -short ./...
+```
+
+_Note the first time you run tests via `dockexec`, it might take some time to download the requisite Docker images._
 
 ### Running tests - inside Docker
 
