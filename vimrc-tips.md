@@ -172,3 +172,12 @@ inoremap <expr> <cr>    pumvisible() ? "\<C-y>" : "\<cr>"
 ```
 
 Then you should find that autocompletion works as you type.
+
+#### 💡 Tip: wrapping to the next error in the current buffer
+
+Vim has a helpful command `:cbelow` which will go to the next error in the current buffer below the cursor location, but it will not wrap around to the top of the file. If you would like to have a shortcut which goes to the next error in the file and wraps around to the top, you can define a command and bind it to a keystroke with something like this in your `.vimrc`:
+
+```vim
+command! Cnext try | cbelow | catch | cabove 9999 | catch | endtry
+nnoremap <leader>m :Cnext<CR>
+```
