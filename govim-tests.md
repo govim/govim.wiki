@@ -52,7 +52,13 @@ go test -short github.com/govim/govim/...
   * run the tests, substituting Go and Vim versions as appropriate, and setting `VIM_FLAVOR` to either `vim` or `gvim`: 
 
 ```
-go test -exec="dockexec govim/govim:go1.13.4_vim_v8.1.2253_v1 -t -e VIM_FLAVOR=vim" -count=1 -v -short ./...
+go test -exec="dockexec govim/govim:latest-vim -t -e VIM_FLAVOR=vim" -count=1 -v -short ./...
+```
+
+If you want to use `gopls` from your `PATH` instead do:
+
+```
+go test -exec="dockexec govim/govim:latest-vim -t -e VIM_FLAVOR=vim -v $(which gopls):/usr/local/bin/gopls -e GOVIM_USE_GOPLS_FROM_PATH=true" -count=1 -v -short ./...
 ```
 
 _Note the first time you run tests via `dockexec`, it might take some time to download the requisite Docker images._
