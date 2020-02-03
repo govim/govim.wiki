@@ -138,16 +138,44 @@ For a more detailed guide on how to squash commits please read:
 
 http://gitready.com/advanced/2009/02/10/squashing-commits-with-rebase.html
 
-# The build matrix (WIP)
-* the [Travis build matrix](https://github.com/govim/govim/blob/master/.travis.yml) is code generated
-* [`genconfig.go`](https://github.com/govim/govim/blob/master/_scripts/genconfig.go) does the generation, along with code generating a [bash script with version information](https://github.com/govim/govim/blob/master/_scripts/gen_maxVersions_genconfig.bash)
-* `genconfig.go` should really be a main package on its own, but I digress
-* the config for this code generation lives in [`testsetup`](https://github.com/govim/govim/blob/master/testsetup/testsetup.go)
-* this also allows us to easily add custom logic if required... but for now it's a simple `n x m` matrix
-* once you have tweaked the values necessary, `go generate` in the root of the repo
-* generate the new Docker images using `_scripts/rebuildDockerImages.sh` (this requires [vbash](https://github.com/myitcv/vbash) installed). It also requires you to set GH_USER & GH_TOKEN, and if you set them to empty strings you might end up hitting the rate limit of github (things will work if you didn't hit the limit).
-* to then try out the latest Go + Vim combination locally via Docker, you need to first build the image that will be used for testing (it "localises the generic image). Do this via `./_scripts/buildGovimImage.sh`
-* then `./_scripts/runDockerRun.sh` to run the tests via that local Docker image
-* then `./_scripts/publishDockerImages.sh` to push those new images to Docker hub (permission required for this)
-* now you can create a PR with the new `.travis.yml` and other associated changes
-* the CI build for this PR will then use the newly-pushed Docker images
+# Developing `govim` locally
+
+When developing `govim` locally it's often helpful to be able to fire up Vim using that development version. 
+
+If you are using either `vim-plug` or Vundle to [load the `govim` plugin](https://github.com/govim/govim/blob/master/README.md#govim---go-development-plugin-for-vim8), the simplest way to load a development version of `govim` is to do something like this in your `.vimrc` (`vim-plug` example):
+
+```
+if $GOVIM_DEV == "true"
+    Plug 'govim/govim', {'dir': '/path/to/dev/govim'}
+else
+    Plug 'govim/govim'
+endif
+```
+
+Then load Vim via:
+
+```
+GOVIM_DEV=true GOVIM_ALWAYS_INSTALL=true vi
+```
+
+Note the use of `GOVIM_ALWAYS_INSTALL=true` to force the plugin to re-install `govim` and `gopls`.
+
+Setting `GOVIM_LOGFILE_TMPL=%v` is also a simple way of having `govim`, `gopls` and Vim log to a predetermined log file (although be careful, all instances subject to this environment variable will try to write to this file which is probably not what you want). Therefore with the following:
+
+```
+GOVIM_LOGFILE_TMPL=%v GOVIM_DEV=true GOVIM_ALWAYS_INSTALL=true vi
+```
+
+you will:
+
+* load a development version of `govim` (which also allows a custom version of `gopls`)
+* have `govim` log to `$TMPDIR/govim.log`, `gopls` log to `$TMPDIR/gopls.log` and Vim log to `vim_channel.log`
+
+Alternatively (and this may be your only option if you are loading `govim` via Vim8 packages or Pathogen), you can see `GOVIM_RUNCMD` to something like:
+
+```
+export GOVIM_RUNCMD="$(which govim) $(which gopls)"
+```
+
+and this will use the `govim` and `gopls` from your `PATH`. This obviously requires you to re-install `govim` and `gopls` each time (rather than relying on the plugin script to do it for you).
+
