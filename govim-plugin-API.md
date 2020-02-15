@@ -102,6 +102,12 @@ Move the cursor relative to the Go AST representation of the buffer contents. Vi
 
 <sup><sub>🎬</sub></sup> _Demo to follow_
 
+#### ❇️ Suggested fixes
+
+Popup with suggested fixes to diagnostics. Some diagnostics also comes with suggested fixes, for example if you try to assign a variable itself a diagnostics warning "self-assignment of x to x" will appear. If you call `":GOVIMSuggestedEdits"` with the cursor on that line, a popup will show a list of suggested edits.
+Press `<Enter>` to apply the edit or `<Esc>` to close the popup without applying.
+If there are more than one diagnostic with suggested fixes on the same row, `<C-n>` and `<C-p>` cycle between the popups.
+
 ## Configuration
 
 `govim` supports user-set configuration, via a `.vimrc` or similar. The variables that can be set are described in the [`config` package](https://godoc.org/github.com/govim/govim/cmd/govim/config).
