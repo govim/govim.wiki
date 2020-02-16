@@ -4,4 +4,4 @@ and go-to definition, all of which are driven by [`gopls`](https://godoc.org/gol
 Server Protocol server for Go. See [`govim` plugin API](https://github.com/govim/govim/wiki/govim-plugin-API) for more details. Installation instructions [in the main `README`](https://github.com/govim/govim/blob/master/README.md).
 
 Package [`github.com/govim/govim`](https://godoc.org/github.com/govim/govim) provides an API for plugin developers to
-interface with Vim8 in Go. More details [here](PLUGIN_AUTHORS.md).
+interface with Vim8 in Go. More details [here](https://github.com/govim/govim/wiki/Plugin-authors).
