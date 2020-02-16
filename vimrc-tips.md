@@ -137,14 +137,14 @@ Then use `:GOVIMQuickfixDiagnostics` to populate the quickfix window with diagno
 #### 💡 Tip: change gutter sign color(s)
 
 There are four different highlights defined by `govim`:
-- govimErr
-- govimWarn
-- govimInfo
-- govimHint
+- GOVIMErr
+- GOVIMWarn
+- GOVIMInfo
+- GOVIMHint
 
 The default values can be overridden in `.vimrc` to get custom colors that matches your theme, e.g.:
 ```
-highlight govimErr ctermfg=15 ctermbg=1 guisp=Blue guifg=Blue
+highlight GOVIMErr ctermfg=15 ctermbg=1 guisp=Blue guifg=Blue
 ```
 
 #### 💡 Tip: how do I make autocompletion work with `govim`?
