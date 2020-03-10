@@ -47,6 +47,7 @@ go test -short github.com/govim/govim/...
 ```
 
 * use [`dockexec`](https://github.com/mvdan/dockexec)
+  * install [Docker CE](https://docs.docker.com/install/)
   * install `dockexec`
   * identify what version of Go and Vim you want to test with from [the build matrix](https://github.com/govim/govim/blob/master/.travis.yml)
   * run the tests, substituting Go and Vim versions as appropriate, and setting `VIM_FLAVOR` to either `vim` or `gvim`: 
