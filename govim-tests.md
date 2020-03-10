@@ -67,7 +67,7 @@ _Note the first time you run tests via `dockexec`, it might take some time to do
 
 If you don't want to have to go through the rigmarole of installing Vim (perhaps you've made a change to `gopls` and want to verify everything still "works"), then you can use [Docker CE](https://docs.docker.com/install/).
 
-```
+```bash
 $ git clone https://github.com/govim/govim
 $ cd govim
 $ ./_scripts/buildGovimImage.sh
@@ -76,19 +76,23 @@ $ ./_scripts/runDockerRun.sh
 
 _Note: `./_scripts/buildGovimImage.sh` only needs to be re-run after updating the commit of `govim` you are referencing._
 
-If you want to run the tests against a different version of `golang.org/x/tools`, then simply `go get` that version prior to running `./_scripts/runDockerRun.sh`:
+### Running against a different version of `golang.org/x/tools`/`golang.org/x/tools/gopls`
 
-```
+If you want to run the tests against a different version of `golang.org/x/tools`, then simply `go get` that version and revendor prior to running the tests (either via `cmd/go` or Docker):
+
+```bash
 $ go get golang.org/x/tools@master
-$ ./_scripts/runDockerRun.sh
+$ ./_scripts/revendorToolsInternal.sh
+# run tests
 ```
 
-If you want to run vs a local checkout/commit of `golang.org/x/tools`, that will have to be a subdirectory of the `govim` checkout itself (this is a Docker restriction on mounts):
+If you want to run vs a local checkout/commit of `golang.org/x/tools`, this will have to be a subdirectory of the `govim` checkout itself (this is a Docker restriction on mounts):
 
 ```
 $ git clone https://go.googlesource.com/tools
-$ go mod edit -replace golang.org/x/tools=./tools
-$ ./_scripts/runDockerRun.sh
+$ go mod edit -replace golang.org/x/tools=./tools -replace golang.org/x/tools/gopls=./tools/gopls
+$ ./_scripts/revendorToolsInternal.sh
+# run tests
 ```
 
 ### Improving your code/debug iteration speed
