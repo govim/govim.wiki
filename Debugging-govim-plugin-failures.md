@@ -78,7 +78,7 @@ The block identifiers are:
 Another way to debug a failure scenario is to run `github.com/govim/govim/cmd/govim` as a server from within the plugin directory (which depends on how you installed `govim`):
 
 ```
-$ go install github.com/govim/govim/cmd/govim golang.org/x/tools/cmd/gopls
+$ go install github.com/govim/govim/cmd/govim golang.org/x/tools/gopls
 $ export GOVIMTEST_SOCKET=localhost:8080 
 $ $(go list -f={{.Target}} github.com/govim/govim/cmd/govim) -tail \
     $(go list -f={{.Target}} golang.org/x/tools/cmd/gopls)
