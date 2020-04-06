@@ -81,7 +81,7 @@ Another way to debug a failure scenario is to run `github.com/govim/govim/cmd/go
 $ go install github.com/govim/govim/cmd/govim golang.org/x/tools/gopls
 $ export GOVIMTEST_SOCKET=localhost:8080 
 $ $(go list -f={{.Target}} github.com/govim/govim/cmd/govim) -tail \
-    $(go list -f={{.Target}} golang.org/x/tools/cmd/gopls)
+    $(go list -f={{.Target}} golang.org/x/tools/gopls)
 ```
 
 Then (in another terminal) start Vim using:
