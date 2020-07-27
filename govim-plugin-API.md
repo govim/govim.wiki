@@ -48,7 +48,7 @@ Attempting completion with the cursor at the position indicated by `_` will resu
 
 #### ❇️ Go-to definition
 
-Jump to the definition of the identifier under the cursor. Go-to definition is triggered by the `<C-]>` combination which translates as "holding down the left control key, press `]`". Alternatively you can use `<C-LeftMouse>`. To jump back to the usage site, use `<C-t>` or `<C-RightMouse>`. These default mappings are defined [here](https://github.com/govim/govim/blob/master/ftplugin/go.vim). 
+Jump to the definition of the identifier under the cursor. Go-to definition is triggered by the `<C-]>` combination which translates as "holding down the left control key, press `]`". Alternatively you can use `<C-LeftMouse>`. To jump back to the usage site, use `<C-t>` or `<C-RightMouse>`. These default mappings are defined [here](https://github.com/govim/govim/blob/main/ftplugin/go.vim).
 
 [<sup><sub>🎬</sub></sup> Demo](https://youtu.be/b9-QUhDE9Ug)
 
@@ -92,13 +92,13 @@ we will be left with:
 var r = regexp.MustCompile(`This is a test\. What happens to / in here\?`)
 ```
 
-A [limited number](https://github.com/govim/govim/blob/master/cmd/govim/internal/stringfns/stringfns.go) of `string` and `[]byte`-based standard library functions are currently supported. Please [raise issues](https://github.com/govim/govim/issues/new) if you find critical functions missing.
+A [limited number](https://github.com/govim/govim/blob/main/cmd/govim/internal/stringfns/stringfns.go) of `string` and `[]byte`-based standard library functions are currently supported. Please [raise issues](https://github.com/govim/govim/issues/new) if you find critical functions missing.
 
 <sup><sub>🎬</sub></sup> _Demo to follow_
 
 #### ❇️ AST-oriented motions
 
-Move the cursor relative to the Go AST representation of the buffer contents. Vim defines some useful motions, for example `]]` (which can take a count) moves the cursor forward to the next `{` character in the first column (see `:help object-motions` for more information). However, we can be more precise with these motion definitions and talk in terms of the AST representation of the buffer we are editing.  The [`go/ast`](https://godoc.org/go/ast) package declares the types used to represent syntax trees for Go packages. `govim` now defines `]]` to be "move forward to the next start of a [file-level declaration](https://godoc.org/go/ast#Decl), i.e. [general (import, const, var or type)](https://godoc.org/go/ast#GenDecl) or [function](https://godoc.org/go/ast#FuncDecl) declaration. For the full list of motions currently defined, see [here](https://github.com/govim/govim/blob/master/ftplugin/go.vim).
+Move the cursor relative to the Go AST representation of the buffer contents. Vim defines some useful motions, for example `]]` (which can take a count) moves the cursor forward to the next `{` character in the first column (see `:help object-motions` for more information). However, we can be more precise with these motion definitions and talk in terms of the AST representation of the buffer we are editing.  The [`go/ast`](https://godoc.org/go/ast) package declares the types used to represent syntax trees for Go packages. `govim` now defines `]]` to be "move forward to the next start of a [file-level declaration](https://godoc.org/go/ast#Decl), i.e. [general (import, const, var or type)](https://godoc.org/go/ast#GenDecl) or [function](https://godoc.org/go/ast#FuncDecl) declaration. For the full list of motions currently defined, see [here](https://github.com/govim/govim/blob/main/ftplugin/go.vim).
 
 <sup><sub>🎬</sub></sup> _Demo to follow_
 

@@ -2,9 +2,9 @@ In this wiki we cover a bit more detail on what needs to be in your `.vimrc`/`.g
 
 #### What do I need in my `.vimrc`/`.gvimrc`?
 
-If you have a `.vimrc` file, [`minimal.vimrc`](https://github.com/govim/govim/blob/master/cmd/govim/config/minimal.vimrc) shows the bare bones required in order to get `govim` up and running.
+If you have a `.vimrc` file, [`minimal.vimrc`](https://github.com/govim/govim/blob/main/cmd/govim/config/minimal.vimrc) shows the bare bones required in order to get `govim` up and running.
 
-If you _only_ have a `.gvimrc` file (i.e. you do _not_ have a `.vimrc` file and only use GVim), then the [`minimal.vimrc`](https://github.com/govim/govim/blob/master/cmd/govim/config/minimal.vimrc) settings should be superfluous; `gvim` is more "modern" out of the box. But if you are having issues, be sure to check you aren't unsetting/overriding the required values in [`minimal.vimrc`](https://github.com/govim/govim/blob/master/cmd/govim/config/minimal.vimrc).
+If you _only_ have a `.gvimrc` file (i.e. you do _not_ have a `.vimrc` file and only use GVim), then the [`minimal.vimrc`](https://github.com/govim/govim/blob/main/cmd/govim/config/minimal.vimrc) settings should be superfluous; `gvim` is more "modern" out of the box. But if you are having issues, be sure to check you aren't unsetting/overriding the required values in [`minimal.vimrc`](https://github.com/govim/govim/blob/main/cmd/govim/config/minimal.vimrc).
 
 #### 💡 Tip: syntax highlighting
 
@@ -18,7 +18,7 @@ syntax on
 
 The `GOVIMHover` function triggers hover information to be shown for the identifier under the cursor as opposed to the mouse. This is very useful for people who tend to use the keyboard as much (if not more) than the mouse.
 
-You can create a mapping to call this function, by adding something like the following: 
+You can create a mapping to call this function, by adding something like the following:
 
 ```vim
 " $HOME/.vim/ftplugin/go.vim
@@ -30,7 +30,7 @@ nmap <silent> <buffer> <Leader>h : <C-u>call GOVIMHover()<CR>
 
 #### 💡 Tip: customising key mappings
 
-`govim` defines some [default key mappings](https://github.com/govim/govim/blob/master/ftplugin/go.vim) within Go files. To override these, create an after-directory ftplugin:
+`govim` defines some [default key mappings](https://github.com/govim/govim/blob/main/ftplugin/go.vim) within Go files. To override these, create an after-directory ftplugin:
 
 ```vim
 " $HOME/.vim/after/ftplugin/go.vim
@@ -122,7 +122,7 @@ See `:help popup_create-arguments` for details of the various options that can b
 
 #### 💡 Tip: auto-insert closing parentheses, braces, quotes etc
 
-Vim does not have such a feature by default, but the excellent https://github.com/jiangmiao/auto-pairs plugin does. In the future we may look to distribute this with `govim` for a nice out-of-the-box experience. 
+Vim does not have such a feature by default, but the excellent https://github.com/jiangmiao/auto-pairs plugin does. In the future we may look to distribute this with `govim` for a nice out-of-the-box experience.
 
 #### 💡 Tip: `govim` is trampling over my quickfix window - what can I do?
 

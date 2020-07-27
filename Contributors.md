@@ -18,7 +18,7 @@ are tested.
 
 # Pull request contributions
 
-Pull requests are always gratefully received 😄! If you are unsure about a particular change, please feel free to [raise an issue](https://github.com/govim/govim/issues/new) or contact contributors via [the `govim-dev` mailing list](https://groups.google.com/forum/#!forum/govim-dev). 
+Pull requests are always gratefully received 😄! If you are unsure about a particular change, please feel free to [raise an issue](https://github.com/govim/govim/issues/new) or contact contributors via [the `govim-dev` mailing list](https://groups.google.com/forum/#!forum/govim-dev).
 
 The major points to note are:
 
@@ -51,10 +51,10 @@ commit 9a01b28cc856317fc62fed56ec93366a978a28fc
 Author:     Paul Jolly <paul@myitcv.io>
 AuthorDate: Sat Sep 7 19:49:08 2019 +0100
 
-    ci: run against gopls and x/tools master for when master run via cron (#504)
+    ci: run against gopls and x/tools main for when main run via cron (#504)
 
     To help flush out issues with recent changes in gopls or x/tools that we
-    haven't yet picked up, run a daily cron job that tests against @master
+    haven't yet picked up, run a daily cron job that tests against @main
     of the two. List the module versions used; do not fail if git status is
     not porcelain.
 
@@ -102,10 +102,10 @@ origin  https://github.com/govim/govim (fetch)
 origin  https://github.com/govim/govim (push)
 ```
 
-Now we're ready to contribute our first change. We create a branch `b1` that tracks `origin/master` (that is the `master` branch of the main `govim` repository):
+Now we're ready to contribute our first change. We create a branch `b1` that tracks `origin/main` (that is the `main` branch of the main `govim` repository):
 
 ```
-$ git checkout -b b1 origin/master
+$ git checkout -b b1 origin/main
 ```
 
 We now go ahead and make our changes, creating commits as we go. We push changes using:
@@ -114,7 +114,7 @@ We now go ahead and make our changes, creating commits as we go. We push changes
 $ git push govimgopher
 ```
 
-If at any point we want to update our branch to become "current" with changes that have been merged into `origin/master` we simply:
+If at any point we want to update our branch to become "current" with changes that have been merged into `origin/main` we simply:
 
 ```
 $ git pull
@@ -140,9 +140,9 @@ http://gitready.com/advanced/2009/02/10/squashing-commits-with-rebase.html
 
 # Developing `govim` locally
 
-When developing `govim` locally it's often helpful to be able to fire up Vim using that development version. 
+When developing `govim` locally it's often helpful to be able to fire up Vim using that development version.
 
-If you are using either `vim-plug` or Vundle to [load the `govim` plugin](https://github.com/govim/govim/blob/master/README.md#govim---go-development-plugin-for-vim8), the simplest way to load a development version of `govim` is to do something like this in your `.vimrc` (`vim-plug` example):
+If you are using either `vim-plug` or Vundle to [load the `govim` plugin](https://github.com/govim/govim/blob/main/README.md#govim---go-development-plugin-for-vim8), the simplest way to load a development version of `govim` is to do something like this in your `.vimrc` (`vim-plug` example):
 
 ```
 if $GOVIM_DEV == "true"

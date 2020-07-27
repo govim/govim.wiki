@@ -2,7 +2,7 @@
 
 The supported versions of Vim/GVim are most effectively summarised by the Travis build matrix:
 
-https://github.com/govim/govim/blob/master/.travis.yml
+https://github.com/govim/govim/blob/main/.travis.yml
 
 Other combinations of Vim and Go may work.
 
@@ -12,9 +12,9 @@ Neovim is not yet supported; see [#121](https://github.com/govim/govim/issues/12
 
 ### What do I need in my `.vimrc`?
 
-Assuming you have the plugin [installed correctly](https://github.com/govim/govim/blob/master/README.md), a minimal `.vimrc` is shown in:
+Assuming you have the plugin [installed correctly](https://github.com/govim/govim/blob/main/README.md), a minimal `.vimrc` is shown in:
 
-https://github.com/govim/govim/blob/master/cmd/govim/config/minimal.vimrc
+https://github.com/govim/govim/blob/main/cmd/govim/config/minimal.vimrc
 
 ### What plugins does `govim` (not) work with?
 

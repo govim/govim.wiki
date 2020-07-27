@@ -4,7 +4,7 @@ First things first, make sure it's `govim` causing the problem! The simplest way
 
 ### Setting `gopls` flags
 
-As of [35c32a5](https://github.com/govim/govim/commit/35c32a559f17b415543c62f4494c02de795a0c08), `GOVIM_GOPLS_FLAGS` can be set to pass additional flags to `gopls`. 
+As of [35c32a5](https://github.com/govim/govim/commit/35c32a559f17b415543c62f4494c02de795a0c08), `GOVIM_GOPLS_FLAGS` can be set to pass additional flags to `gopls`.
 
 For example, to look at traces in `gopls`:
 
@@ -79,7 +79,7 @@ Another way to debug a failure scenario is to run `github.com/govim/govim/cmd/go
 
 ```
 $ go install github.com/govim/govim/cmd/govim golang.org/x/tools/gopls
-$ export GOVIMTEST_SOCKET=localhost:8080 
+$ export GOVIMTEST_SOCKET=localhost:8080
 $ $(go list -f={{.Target}} github.com/govim/govim/cmd/govim) -tail \
     $(go list -f={{.Target}} golang.org/x/tools/gopls)
 ```
@@ -96,7 +96,7 @@ You will see fairly extensive output in the terminal running `github.com/govim/g
 
 `govim` requires (pins) to a specific version of `gopls` in order to ensure consistent, reproducible behaviour. However there might be times when you need/want to specify a different version of `gopls`. On the understanding this is totally unsupported, please see the following instructions.
 
-Start by changing into the directory where `govim` is installed. This is clearly a function of how you [installed `govim`](https://github.com/govim/govim/blob/master/README.md#govim---go-development-plugin-for-vim8). For example with Vim8 packages you would:
+Start by changing into the directory where `govim` is installed. This is clearly a function of how you [installed `govim`](https://github.com/govim/govim/blob/main/README.md#govim---go-development-plugin-for-vim8). For example with Vim8 packages you would:
 
 ```
 cd ~/.vim/pack/plugins/start/govim

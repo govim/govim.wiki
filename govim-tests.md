@@ -31,7 +31,7 @@ vim normal h
 vim redraw
 ```
 
-See the scripts in [`testdata`](https://github.com/govim/govim/tree/master/cmd/govim/testdata) for more ideas/examples.
+See the scripts in [`testdata`](https://github.com/govim/govim/tree/main/cmd/govim/testdata) for more ideas/examples.
 
 ### Running tests - using `cmd/go`
 
@@ -49,8 +49,8 @@ go test -short github.com/govim/govim/...
 * use [`dockexec`](https://github.com/mvdan/dockexec)
   * install [Docker CE](https://docs.docker.com/install/)
   * install `dockexec`
-  * identify what version of Go and Vim you want to test with from [the build matrix](https://github.com/govim/govim/blob/master/.travis.yml)
-  * run the tests, substituting Go and Vim versions as appropriate, and setting `VIM_FLAVOR` to either `vim` or `gvim`: 
+  * identify what version of Go and Vim you want to test with from [the build matrix](https://github.com/govim/govim/blob/main/.travis.yml)
+  * run the tests, substituting Go and Vim versions as appropriate, and setting `VIM_FLAVOR` to either `vim` or `gvim`:
 
 ```
 go test -exec="dockexec govim/govim:latest-vim -t -e VIM_FLAVOR=vim" -count=1 -v -short ./...
@@ -158,8 +158,8 @@ Waiting for govim connection on 127.0.0.1:33147...
 
 ### Cron tests against `gopls`/`x/tools` `master`
 
-There is a daily cron-triggered build of `govim` `master` which tests against the `@master` version of `golang.org/x/tools/gopls` and `golang.org/x/tools`:
+There is a daily cron-triggered build of `govim` `main` which tests against the `@master` version of `golang.org/x/tools/gopls` and `golang.org/x/tools`:
 
 https://travis-ci.org/govim/govim/builds
 
-Search for the builds that say `CRON` (there doesn't appear to be a way to filter the build list). Build notifications for failed builds also get sent to [`govim-dev`](https://groups.google.com/forum/#!forum/govim-dev). 
+Search for the builds that say `CRON` (there doesn't appear to be a way to filter the build list). Build notifications for failed builds also get sent to [`govim-dev`](https://groups.google.com/forum/#!forum/govim-dev).
