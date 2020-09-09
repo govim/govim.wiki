@@ -221,7 +221,6 @@ function GovimFZFSymbol(queryAddition)
         \       '--with-nth', '2..',
         \       '--expect='.l:expect_keys,
         \       '--phony',
-        \       '--tac',
         \       '--bind', 'change:reload:'.l:reload
         \ ]}))
 endfunction
