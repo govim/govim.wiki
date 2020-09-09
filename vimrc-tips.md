@@ -186,3 +186,86 @@ Vim has a helpful command `:cbelow` which will go to the next error in the curre
 command! Cnext try | cbelow | catch | cabove 9999 | catch | endtry
 nnoremap <leader>m :Cnext<CR>
 ```
+
+#### 💡 Tip: use [`fzf`](https://github.com/junegunn/fzf) with workspace symbol search
+
+`fzf` is a popular fuzzy finding implementation and interface for Vim. `fzf` can 
+be configured with various sources: file hierarchies, process lists, `git grep` results... the list
+can (and does) go on.
+
+Workspace symbol search however is slightly different, because the search results 
+can (and do) change with each refinement of the search query, especially with
+fuzzy matching. Hence a slightly different approach is required when it 
+comes to using `gopls`' workspace symbol method as an `fzf` source. 
+
+The following configuration, placed in your `.vimrc`, will map `\s` (or whatever `<Leader>s` is configured as) to start an `fzf` workspace symbol search. When you have found and selected the result you want:
+
+* `Enter` will jump to that result in the current window
+* `<Ctrl-s>` will open open a split and jump to the result
+* `<Ctrl-v>` will open a vertical split and jump to the result
+* `<Ctrl-t>` will open a new tab and jump to the result
+
+```vim
+" GovimFZFSymbol is a user-defined function that can be called to start fzf in
+" a mode whereby it uses govim's new child-parent capabilities to query the
+" parent govim instance for gopls Symbol method results that then are used to
+" drive fzf.
+function GovimFZFSymbol(queryAddition)
+  let l:expect_keys = join(keys(s:symbolActions), ',')
+  let l:source = join(GOVIMParentCommand(), " ").' gopls Symbol -quickfix'
+  let l:reload = l:source." {q}"
+  call fzf#run(fzf#wrap({
+        \ 'source': l:source,
+        \ 'sink*': function('s:handleSymbol'),
+        \ 'options': [
+        \       '--with-nth', '2..',
+        \       '--expect='.l:expect_keys,
+        \       '--phony',
+        \       '--tac',
+        \       '--bind', 'change:reload:'.l:reload
+        \ ]}))
+endfunction
+
+" Map \s to start a symbol search
+"
+" Once you have found the symbol you want:
+"
+" * Enter will open that result in the current window
+" * Ctrl-s will open that result in a split
+" * Ctrl-v will open that result in a vertical split
+" * Ctrl-t will open that result in a new tab
+"
+nmap <Leader>s :call GovimFZFSymbol('')<CR>
+
+" s:symbolActions are the actions that, in addition to plain <Enter>,
+" we want to be able to fire from fzf. Here we map them to the corresponding
+" command in VimScript.
+let s:symbolActions = {
+  \ 'ctrl-t': 'tab split',
+  \ 'ctrl-s': 'split',
+  \ 'ctrl-v': 'vsplit',
+  \ }
+
+" With thanks and reference to github.com/junegunn/fzf.vim/issues/948 which
+" inspired the following
+function! s:handleSymbol(sym) abort
+  " a:sym is a [2]string array where the first element is the
+  " key pressed (or empty if simply Enter), and the second element
+  " is the entry selected in fzf, i.e. the match.
+  "
+  " The match will be of the form:
+  "
+  "   $filename:$line:$col: $match
+  "
+  if len(a:sym) == 0
+    return
+  endif
+  let l:cmd = get(s:symbolActions, a:sym[0], "")
+  let l:match = a:sym[1]
+  let l:parts = split(l:match, ":")
+  execute 'silent' l:cmd
+  execute 'buffer' bufnr(l:parts[0], 1)
+  call cursor(l:parts[1], l:parts[2])
+  normal! zz
+endfunction
+```
