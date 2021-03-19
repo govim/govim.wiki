@@ -264,6 +264,7 @@ function! s:handleSymbol(sym) abort
   let l:parts = split(l:match, ":")
   execute 'silent' l:cmd
   execute 'buffer' bufnr(l:parts[0], 1)
+  set buflisted
   call cursor(l:parts[1], l:parts[2])
   normal! zz
 endfunction
