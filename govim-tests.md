@@ -33,6 +33,18 @@ vim redraw
 
 See the scripts in [`testdata`](https://github.com/govim/govim/tree/main/cmd/govim/testdata) for more ideas/examples.
 
+### The structure of `cmd/govim/testdata`
+
+The `cmd/govim/testdata` directory contains a number of directories that represent different scenarios. We define a scenario loosely as a `govim` configuration used when `govim` starts. Some configuration settings can only be set at startup (this is generally a limitation of `gopls` as opposed to `govim`). Hence, where we are writing a test that exercises that configuration value, we generally require a different scenario.
+
+A scenario directory contains:
+
+* a `user_config.json` configuration file
+* various `*.txt` `testscript` tests
+
+The `user_config.json` file represents a JSON encoded value of the `govim` [`Config`](https://pkg.go.dev/github.com/govim/govim/cmd/govim/config#Config) type. This value is loaded as if the user had set such values when `govim` starts for each `*.txt` `testscript` test within a scenario directory. 
+
+
 ### Running tests - using `cmd/go`
 
 To run tests via `cmd/go` you can either:
